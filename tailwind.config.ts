@@ -92,9 +92,7 @@ export default {
 				'112': '28rem'
 			},
 			backgroundImage: {
-				'gradient-luxury': 'linear-gradient(135deg, hsl(var(--medical-teal)) 0%, hsl(var(--medical-teal-dark)) 100%)',
-				'gradient-gold': 'linear-gradient(135deg, hsl(var(--medical-gold)) 0%, hsl(var(--luxury)) 100%)',
-				'gradient-overlay': 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6))'
+				'gradient-overlay': 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5))'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

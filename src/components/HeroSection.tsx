@@ -16,69 +16,30 @@ const HeroSection = () => {
       {/* Content */}
       <div className="relative z-10 container">
         <div className="max-w-4xl mx-auto text-center text-white">
-          {/* Top Badge */}
-          <div className="inline-block mb-6">
-            <span className="bg-luxury/20 backdrop-blur-sm text-luxury border border-luxury/30 px-6 py-2 rounded-full text-sm font-medium">
-              Elite Surgical Excellence in Ethiopia
-            </span>
-          </div>
-          
           {/* Main Headline */}
-          <h1 className="text-5xl lg:text-7xl font-heading font-bold mb-6">
-            A Legacy of{' '}
-            <span className="text-gradient bg-gradient-to-r from-luxury to-primary bg-clip-text text-transparent">
-              Innovation
-            </span>
+          <h1 className="text-5xl lg:text-7xl font-heading font-bold mb-6 leading-tight">
+            A legacy of innovation.
             <br />
-            A Reputation for{' '}
-            <span className="text-gradient bg-gradient-to-r from-primary to-luxury bg-clip-text text-transparent">
-              Excellence
-            </span>
+            A reputation for excellence.
           </h1>
           
           {/* Subheadline */}
-          <p className="text-xl lg:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto leading-relaxed">
-            Leading surgical center serving Addis Ababa, Ethiopia and the world. 
-            International-standard surgical care with local expertise and compassion.
+          <p className="text-xl lg:text-2xl mb-12 text-gray-200 max-w-2xl mx-auto leading-relaxed font-light">
+            A leading surgical center serving Addis Ababa, Ethiopia and the world over.
           </p>
           
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button variant="luxury" size="xl" className="group">
-              Book Your Consultation
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <Button variant="outline" size="xl" className="border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-sm">
+              Before & After Gallery
+              <ArrowRight className="w-5 h-5" />
             </Button>
-            <Button variant="outline" size="xl" className="border-white/30 text-white hover:bg-white hover:text-primary">
-              View Our Gallery
+            <Button variant="outline" size="xl" className="border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-sm">
+              Find Your Procedure
+              <ArrowRight className="w-5 h-5" />
             </Button>
           </div>
           
-          {/* Trust Indicators */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-            <div className="flex flex-col items-center space-y-2">
-              <div className="w-16 h-16 bg-primary/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-2">
-                <Award className="w-8 h-8 text-luxury" />
-              </div>
-              <div className="text-2xl font-bold">500+</div>
-              <div className="text-sm text-gray-300">Successful Procedures</div>
-            </div>
-            
-            <div className="flex flex-col items-center space-y-2">
-              <div className="w-16 h-16 bg-primary/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-2">
-                <Shield className="w-8 h-8 text-luxury" />
-              </div>
-              <div className="text-2xl font-bold">15+</div>
-              <div className="text-sm text-gray-300">Years Experience</div>
-            </div>
-            
-            <div className="flex flex-col items-center space-y-2">
-              <div className="w-16 h-16 bg-primary/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-2">
-                <Users className="w-8 h-8 text-luxury" />
-              </div>
-              <div className="text-2xl font-bold">98%</div>
-              <div className="text-sm text-gray-300">Patient Satisfaction</div>
-            </div>
-          </div>
         </div>
       </div>
       

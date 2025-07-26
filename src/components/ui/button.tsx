@@ -18,7 +18,7 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        luxury: "bg-gradient-gold text-white hover:scale-105 shadow-lg hover:shadow-xl",
+        luxury: "bg-primary text-primary-foreground hover:bg-primary-700 hover:-translate-y-0.5 shadow-lg hover:shadow-xl",
         hero: "bg-primary text-primary-foreground hover:bg-primary-700 hover:-translate-y-1 shadow-xl hover:shadow-2xl border border-primary-600",
         medical: "bg-medical-teal text-white hover:bg-medical-teal-dark hover:-translate-y-1 shadow-lg hover:shadow-xl",
       },

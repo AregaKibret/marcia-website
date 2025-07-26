@@ -33,9 +33,7 @@ const Navigation = () => {
             </div>
           </div>
           <div className="text-xs">
-            <span className="bg-luxury px-3 py-1 rounded-full text-primary font-medium">
-              Now offering virtual consultations
-            </span>
+            <span>Now offering virtual consultations</span>
           </div>
         </div>
       </div>
