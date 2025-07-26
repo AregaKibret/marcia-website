@@ -26,11 +26,28 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					50: 'hsl(var(--primary-50))',
+					100: 'hsl(var(--primary-100))',
+					600: 'hsl(var(--primary-600))',
+					700: 'hsl(var(--primary-700))',
+					800: 'hsl(var(--primary-800))'
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
 					foreground: 'hsl(var(--secondary-foreground))'
+				},
+				luxury: {
+					DEFAULT: 'hsl(var(--luxury))',
+					foreground: 'hsl(var(--luxury-foreground))',
+					light: 'hsl(var(--luxury-light))'
+				},
+				medical: {
+					teal: 'hsl(var(--medical-teal))',
+					'teal-dark': 'hsl(var(--medical-teal-dark))',
+					'teal-light': 'hsl(var(--medical-teal-light))',
+					navy: 'hsl(var(--medical-navy))',
+					gold: 'hsl(var(--medical-gold))'
 				},
 				destructive: {
 					DEFAULT: 'hsl(var(--destructive))',
@@ -62,6 +79,22 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			fontFamily: {
+				'heading': ['Montserrat', 'sans-serif'],
+				'body': ['Lato', 'sans-serif'],
+				'sans': ['Montserrat', 'Lato', 'sans-serif']
+			},
+			spacing: {
+				'18': '4.5rem',
+				'88': '22rem',
+				'100': '25rem',
+				'112': '28rem'
+			},
+			backgroundImage: {
+				'gradient-luxury': 'linear-gradient(135deg, hsl(var(--medical-teal)) 0%, hsl(var(--medical-teal-dark)) 100%)',
+				'gradient-gold': 'linear-gradient(135deg, hsl(var(--medical-gold)) 0%, hsl(var(--luxury)) 100%)',
+				'gradient-overlay': 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6))'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
