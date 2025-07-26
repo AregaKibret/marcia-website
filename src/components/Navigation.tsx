@@ -10,8 +10,8 @@ const Navigation = () => {
   const navigationItems = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Gallery', href: '#gallery' },
+    { name: 'Services', href: '/services' },
+    { name: 'Gallery', href: '/gallery' },
     { name: 'Team', href: '#team' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' }
@@ -68,10 +68,18 @@ const Navigation = () => {
 
             {/* CTA Button - Desktop */}
             <div className="hidden lg:flex items-center space-x-4">
-              <Button variant="outline" size="sm">
-                Virtual Consultation
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.location.href = '/services'}
+              >
+                Our Services
               </Button>
-              <Button variant="hero" size="default">
+              <Button 
+                variant="hero" 
+                size="default"
+                onClick={() => document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 Book Appointment
               </Button>
             </div>
@@ -104,10 +112,24 @@ const Navigation = () => {
                   </a>
                 ))}
                 <div className="pt-4 space-y-2">
-                  <Button variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
-                    Virtual Consultation
+                  <Button 
+                    variant="outline" 
+                    className="w-full" 
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      window.location.href = '/services';
+                    }}
+                  >
+                    Our Services
                   </Button>
-                  <Button variant="hero" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                  <Button 
+                    variant="hero" 
+                    className="w-full" 
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  >
                     Book Appointment
                   </Button>
                 </div>

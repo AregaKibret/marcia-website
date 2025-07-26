@@ -30,12 +30,22 @@ const HeroSection = () => {
           
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Button variant="outline" size="xl" className="border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-sm">
-              Before & After Gallery
+            <Button 
+              variant="outline" 
+              size="xl" 
+              className="border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-sm"
+              onClick={() => document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Schedule Consultation
               <ArrowRight className="w-5 h-5" />
             </Button>
-            <Button variant="outline" size="xl" className="border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-sm">
-              Find Your Procedure
+            <Button 
+              variant="outline" 
+              size="xl" 
+              className="border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-sm"
+              onClick={() => window.location.href = '/gallery'}
+            >
+              View Gallery
               <ArrowRight className="w-5 h-5" />
             </Button>
           </div>
