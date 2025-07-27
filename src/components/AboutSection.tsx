@@ -131,17 +131,17 @@ const AboutSection = () => {
         </div>
 
         {/* Stats Section */}
-        <div className="bg-gradient-luxury rounded-3xl p-12 text-white text-center">
-          <h3 className="text-3xl font-heading font-semibold mb-12">
+        <div className="bg-primary rounded-3xl p-12 text-white text-center">
+          <h3 className="text-3xl font-heading font-semibold mb-12 text-white">
             Our Track Record Speaks for Itself
           </h3>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="space-y-2">
-                <div className="text-4xl lg:text-5xl font-bold text-luxury">
+                <div className="text-4xl lg:text-5xl font-bold text-white">
                   {stat.number}
                 </div>
-                <div className="text-lg opacity-90">
+                <div className="text-lg text-white/90">
                   {stat.label}
                 </div>
               </div>

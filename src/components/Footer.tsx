@@ -120,7 +120,7 @@ const Footer = () => {
           ))}
         </div>
 
-        {/* Newsletter Signup */}
+            {/* Newsletter Signup */}
         <div className="border-t border-white/10 mt-12 pt-8">
           <div className="max-w-2xl mx-auto text-center">
             <h4 className="text-xl font-heading font-semibold mb-4">
@@ -129,16 +129,39 @@ const Footer = () => {
             <p className="text-gray-300 mb-6">
               Get expert advice, procedure updates, and exclusive offers delivered to your inbox.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <form 
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.currentTarget);
+                formData.append('access_key', 'YOUR_WEB3FORMS_ACCESS_KEY');
+                
+                try {
+                  const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                  });
+                  
+                  if (response.ok) {
+                    (e.target as HTMLFormElement).reset();
+                    alert('Thank you for subscribing!');
+                  }
+                } catch (error) {
+                  alert('Error subscribing. Please try again.');
+                }
+              }}
+              className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto"
+            >
               <input
                 type="email"
+                name="email"
                 placeholder="Enter your email"
+                required
                 className="flex-1 h-12 px-4 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-luxury"
               />
-              <Button variant="luxury" size="default">
+              <Button type="submit" variant="luxury" size="default">
                 Subscribe
               </Button>
-            </div>
+            </form>
           </div>
         </div>
       </div>
