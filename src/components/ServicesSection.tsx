@@ -40,17 +40,10 @@ const ServicesSection = () => {
       color: 'from-primary to-luxury'
     },
     {
-      icon: TestTube,
-      title: 'Lab & Pharmacy',
-      description: 'Full-service laboratory and pharmacy for comprehensive patient care.',
-      procedures: ['Blood Testing', 'Pathology', 'Prescription Services', 'Health Screenings'],
-      color: 'from-medical-teal to-primary-700'
-    },
-    {
       icon: AlertCircle,
-      title: 'Emergency Services',
-      description: '24/7 emergency care with immediate access to our surgical specialists.',
-      procedures: ['Trauma Surgery', 'Emergency Procedures', 'Critical Care', 'Urgent Consultations'],
+      title: 'Emergency Services, Lab & Pharmacy',
+      description: '24/7 emergency care with immediate access to our surgical specialists with full-service laboratory and pharmacy.',
+      procedures: ['Trauma Surgery', 'Emergency Procedures', 'Critical Care', 'Urgent Consultations', 'Blood Testing', 'Pathology', 'Prescription Services', 'Health Screenings'],
       color: 'from-destructive to-primary'
     }
   ];
