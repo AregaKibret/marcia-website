@@ -13,7 +13,7 @@ const TeamSection = () => {
       education: 'MD - Stanford University, UC San Francisco School of Medicine',
       experience: '30+ years',
       location: 'Board Certified - Ethiopia',
-      image: doctorPortrait,
+      image: '/api/placeholder/400/500',
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
@@ -24,7 +24,7 @@ const TeamSection = () => {
       education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
       experience: '15+ years',
       location: 'Board Certified - Ethiopia',
-      image: doctorPortrait,
+      image: '/api/placeholder/400/500',
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
@@ -52,7 +52,15 @@ const TeamSection = () => {
     },
     {
       name: 'Dr Hiwot Zelalem',
-      title: 'Physiotherapist'
+      title: 'Physiotherapist',
+      specialties: ['Joint Replacement', 'Sports Medicine', 'Arthroscope', 'Arthroplasty'],
+      education: 'MD - University of Toronto, Fellowship - Hospital for Special Surgery',
+      experience: '10+ years',
+      location: 'Board Certified - Canada & Ethiopia',
+      image: '/api/placeholder/400/500',
+      quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
+      credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
+
     }
   ];
 
@@ -72,7 +80,7 @@ const TeamSection = () => {
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-12">
           {teamMembers.map((member, index) => (
             <Card key={index} className="card-luxury overflow-hidden hover-lift group">
               {/* Doctor Image */}
