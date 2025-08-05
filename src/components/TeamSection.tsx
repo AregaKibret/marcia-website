@@ -2,41 +2,57 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Award, GraduationCap, MapPin } from 'lucide-react';
 import doctorPortrait from '@/assets/doctor-portrait.jpg';
+import { title } from 'process';
 
 const TeamSection = () => {
   const teamMembers = [
     {
-      name: 'Dr. Marcus Addisu',
-      title: 'Chief Plastic Surgeon',
-      specialties: ['Plastic Surgery', 'Reconstructive Surgery', 'Cosmetic Surgery'],
-      education: 'MD - Harvard Medical School, Fellowship - Johns Hopkins',
-      experience: '15+ years',
-      location: 'Board Certified - USA & Ethiopia',
+      name: 'Dr. Tewodros Messele',
+      title: 'Plastic & Reconstructive Surgeon',
+      specialties: ['reconstructive microsurgery', 'vascular surgery', 'Hand Surgery'],
+      education: 'MD - Stanford University, UC San Francisco School of Medicine',
+      experience: '30+ years',
+      location: 'Board Certified - Ethiopia',
       image: doctorPortrait,
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
     {
-      name: 'Dr. Sarah Bekele',
-      title: 'Head of Neurosurgery',
-      specialties: ['Brain Surgery', 'Spine Surgery', 'Minimally Invasive Procedures'],
-      education: 'MD - Oxford University, Residency - Mayo Clinic',
-      experience: '12+ years',
-      location: 'Board Certified - UK & Ethiopia',
-      image: '/api/placeholder/400/500',
-      quote: 'Precision and compassion guide every procedure. I believe in treating not just the condition, but the whole person.',
-      credentials: ['Royal College of Surgeons', 'Ethiopian Neurosurgical Society', 'World Federation of Neurosurgical Societies']
+      name: 'Dr. Girma Makonnen',
+      title: 'Neurosurgeon',
+      specialties: ['Neurosurgeon', 'Neurointervention', 'Neurooncology', 'Neurophysiology'],
+      education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
+      experience: '15+ years',
+      location: 'Board Certified - Ethiopia',
+      image: doctorPortrait,
+      quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
+      credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
     {
-      name: 'Dr. Ahmed Hassan',
-      title: 'Orthopedic Specialist',
-      specialties: ['Joint Replacement', 'Sports Medicine', 'Trauma Surgery'],
+      name: 'Dr. Birhanu ayana',
+      title: 'ortopedic surgeon',
+      specialties: ['Pediatric Orthopedic Surgery', 'Spine Surgery', 'Minimally Invasive Procedures', 'Trauma'],
+      education: 'Christian Medical College',
+      experience: '12+ years',
+      location: 'Board Certified - India & Ethiopia',
+      image: '/api/placeholder/400/500',
+      quote: 'Precision and compassion guide every procedure. I believe in treating not just the condition, but the whole person.',
+      credentials: ['Royal College of Surgeons', 'Ethiopian Orthopedic Surgeons Society']
+    },
+    {
+      name: 'Dr. Melesse Gardie',
+      title: 'Orthopedic Surgeon',
+      specialties: ['Joint Replacement', 'Sports Medicine', 'Arthroscope', 'Arthroplasty'],
       education: 'MD - University of Toronto, Fellowship - Hospital for Special Surgery',
       experience: '10+ years',
       location: 'Board Certified - Canada & Ethiopia',
       image: '/api/placeholder/400/500',
       quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
       credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
+    },
+    {
+      name: 'Dr Hiwot Zelalem',
+      title: 'Physiotherapist'
     }
   ];
 
