@@ -97,23 +97,52 @@ const ContactNewPage = () => {
       <section className="section-padding">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Map Placeholder */}
+            {/* Google Maps */}
             <Card>
               <CardContent className="p-6">
                 <h3 className="font-heading font-semibold text-lg mb-4">Find Us</h3>
-                <div className="bg-gray-100 rounded-lg h-64 flex items-center justify-center mb-4">
-                  <div className="text-center text-muted-foreground">
-                    <MapPin className="w-12 h-12 mx-auto mb-2" />
-                    <p>Interactive Map</p>
-                    <p className="text-sm">Google Maps integration</p>
+                <div className="rounded-lg overflow-hidden mb-4 relative min-h-[300px]">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.8364688865813!2d38.7623651!3d9.0046302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b8556f70be697%3A0xbe2c537d3c3460c9!2sMarcia%20Surgical%20Center!5e0!3m2!1sen!2set!4v1700000000000!5m2!1sen!2set" 
+                    className="w-full h-[300px] border-0"
+                    allowFullScreen={true}
+                    loading="eager"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Marcia Surgical Center Location"
+                    onError={(e) => {
+                      console.log('Map failed to load:', e);
+                      e.currentTarget.style.display = 'none';
+                      const fallback = e.currentTarget.parentElement?.querySelector('.map-fallback');
+                      if (fallback) fallback.style.display = 'flex';
+                    }}
+                  ></iframe>
+                  
+                  {/* Fallback content if map fails to load */}
+                  <div className="map-fallback absolute inset-0 bg-gray-100 rounded-lg flex items-center justify-center" style={{display: 'none'}}>
+                    <div className="text-center text-muted-foreground">
+                      <MapPin className="w-12 h-12 mx-auto mb-2" />
+                      <p className="font-medium">View on Google Maps</p>
+                      <a 
+                        href="https://maps.google.com/?q=Marcia+Surgical+Center+Bole+Addis+Ababa" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-primary text-sm hover:underline"
+                      >
+                        Open in Google Maps →
+                      </a>
+                    </div>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold">Marcia Surgical Center</p>
                   <p className="text-sm text-muted-foreground">
-                    Bole Road, Near Edna Mall<br />
+                    Bole, Behind Dembel City Center<br />
                     Addis Ababa, Ethiopia
                   </p>
+                  <div className="flex items-center gap-2 text-sm text-primary">
+                    <MapPin className="w-4 h-4" />
+                    <span>Get Directions</span>
+                  </div>
                 </div>
               </CardContent>
             </Card>

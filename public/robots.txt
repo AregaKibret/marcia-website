@@ -1,14 +1,29 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://marciasurgical.com/sitemap.xml
+
+# High-priority pages
+Allow: /services
+Allow: /gallery
+Allow: /team
+Allow: /testimonials
+Allow: /contact-new
+
+# Block old contact page (redirect to new one)
+Disallow: /contact
+
+# Allow search engines to crawl images
+User-agent: Googlebot-Image
+Allow: /assets/
+
+# Allow all crawling for specific search engines
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: *
-Allow: /
+# Crawl-delay to be respectful to server
+Crawl-delay: 1

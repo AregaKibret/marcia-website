@@ -23,7 +23,7 @@ const ContactSection = () => {
     {
       icon: Mail,
       title: 'Email',
-      info: 'ethiosurgery@marcia.com',
+      info: 'info@ethiosurgery.com',
       detail: 'consultations@marciasurgical.com',
       color: 'from-luxury to-primary'
     },
@@ -100,7 +100,7 @@ const ContactSection = () => {
               
               <div>
                 <label className="block text-sm font-medium mb-2">Phone</label>
-                <Input type="tel" placeholder="+251-XX-XXX-XXXX" />
+                <Input type="tel" placeholder="+251-906-65-55-55" />
               </div>
               
               <div>
@@ -156,7 +156,7 @@ const ContactSection = () => {
                 <div className="text-center">
                   <MapPin className="w-12 h-12 text-primary mx-auto mb-2" />
                   <p className="text-muted-foreground">Interactive Map</p>
-                  <p className="text-sm text-muted-foreground">Bole Road, Addis Ababa</p>
+                  <p className="text-sm text-muted-foreground">Bole, Behind Dembel City Center</p>
                 </div>
               </div>
             </Card>
