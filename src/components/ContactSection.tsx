@@ -9,21 +9,21 @@ const ContactSection = () => {
     {
       icon: MapPin,
       title: 'Location',
-      info: 'Bole Road, Addis Ababa',
-      detail: 'Ethiopia, Near Edna Mall',
+      info: 'Bole, Behind Dembel City Center',
+      detail: 'Addis Ababa, Ethiopia',
       color: 'from-primary to-primary-700'
     },
     {
       icon: Phone,
       title: 'Phone',
-      info: '+251-11-XXX-XXXX',
+      info: '+251-(906) 65-55-55',
       detail: '24/7 Emergency Line',
       color: 'from-medical-teal to-primary'
     },
     {
       icon: Mail,
       title: 'Email',
-      info: 'info@marciasurgical.com',
+      info: 'ethiosurgery@marcia.com',
       detail: 'consultations@marciasurgical.com',
       color: 'from-luxury to-primary'
     },

@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,7 +19,11 @@ const Contact = () => {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    formData.append('access_key', 'YOUR_WEB3FORMS_ACCESS_KEY'); // Placeholder
+    // Add these to your formData before sending
+    formData.append('from_name', 'Marcia Surgical Center Website');
+    formData.append('subject', 'New Consultation Request'); 
+    formData.append('replyto', formData.get('email')); 
+    formData.append('access_key', '1d7193c6-2da6-454b-a94c-c01f0fe83b1d'); // Replace with your actual key
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -31,7 +36,7 @@ const Contact = () => {
       if (data.success) {
         toast({
           title: "Message Sent Successfully",
-          description: "We'll get back to you within 24 hours.",
+          description: "We'll contact you immediately",
         });
         (e.target as HTMLFormElement).reset();
       } else {
@@ -52,19 +57,19 @@ const Contact = () => {
     {
       icon: MapPin,
       title: 'Visit Our Clinic',
-      details: ['Bole Road, Near Edna Mall', 'Addis Ababa, Ethiopia'],
+      details: ['Bole, Behind Dembel City Center','Addis Ababa, Ethiopia'],
       action: 'Get Directions'
     },
     {
       icon: Phone,
       title: 'Call Us',
-      details: ['+251-11-XXX-XXXX', '+251-9XX-XXX-XXX (WhatsApp)'],
+      details: ['+251-(906) 65-55-55', '+251-9XX-XXX-XXX (WhatsApp)'],
       action: 'Call Now'
     },
     {
       icon: Mail,
       title: 'Email Us',
-      details: ['info@marciasurgical.com', 'appointments@marciasurgical.com'],
+      details: ['ethiosurgery@marcia.com', 'appointments@marciasurgical.com'],
       action: 'Send Email'
     },
     {
@@ -139,14 +144,14 @@ const Contact = () => {
             {/* Contact Form */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center space-x-3">
-                  <MessageCircle className="w-6 h-6 text-primary" />
-                  <span>Send Us a Message</span>
-                </CardTitle>
+                <CardTitle>Book Your Consultation</CardTitle>
+                <CardDescription>
+                  Complete the form below and we'll contact you to answer your questions help you with your needs.
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="firstName">First Name</Label>
                       <Input 
@@ -184,28 +189,46 @@ const Contact = () => {
                       id="phone" 
                       name="phone" 
                       type="tel" 
+                      required 
                       placeholder="+251-9XX-XXX-XXX"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="subject">Subject</Label>
+                    <Label htmlFor="procedure">Procedure of Interest</Label>
+                    <Select name="procedure" required>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a procedure" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="rhinoplasty">Rhinoplasty</SelectItem>
+                        <SelectItem value="facelift">Facelift</SelectItem>
+                        <SelectItem value="breast-augmentation">Breast Augmentation</SelectItem>
+                        <SelectItem value="liposuction">Liposuction</SelectItem>
+                        <SelectItem value="hair-transplant">Hair Transplant</SelectItem>
+                        <SelectItem value="orthopedic">Orthopedic Surgery</SelectItem>
+                        <SelectItem value="neurosurgery">Neurosurgery</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="preferredDate">Preferred Date</Label>
                     <Input 
-                      id="subject" 
-                      name="subject" 
-                      required 
-                      placeholder="How can we help you?"
+                      id="preferredDate" 
+                      name="preferredDate" 
+                      type="date" 
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
+                    <Label htmlFor="message">Additional Information</Label>
                     <Textarea 
                       id="message" 
                       name="message" 
-                      required
-                      placeholder="Tell us about your inquiry..."
-                      rows={5}
+                      placeholder="Tell us about your goals and any questions you have..."
+                      rows={4}
                     />
                   </div>
 
@@ -214,7 +237,7 @@ const Contact = () => {
                     className="w-full" 
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? 'Sending Message...' : 'Send Message'}
+                    {isSubmitting ? 'Submitting...' : 'Request Consultation'}
                   </Button>
                 </form>
               </CardContent>

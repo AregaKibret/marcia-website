@@ -1,55 +1,68 @@
 import { Card } from '@/components/ui/card';
 import { Star, Quote } from 'lucide-react';
+import googleMapLogo from '@/assets/logos/google-maps.png';
 
 const TestimonialsSection = () => {
   const testimonials = [
     {
-      name: 'Sarah M.',
+      name: 'Michael Habte',
       location: 'Addis Ababa',
-      procedure: 'Breast Augmentation',
-      rating: 5,
-      text: 'The entire experience was beyond my expectations. Dr. Marcus and his team made me feel comfortable throughout the process. The results are absolutely beautiful and natural-looking.',
-      image: '/api/placeholder/80/80'
-    },
-    {
-      name: 'Ahmed K.',
-      location: 'Dubai (Medical Tourist)',
       procedure: 'Hair Transplant',
       rating: 5,
-      text: 'I traveled from Dubai specifically for this procedure. The quality of care and results exceeded what I could find elsewhere. The facility is world-class.',
-      image: '/api/placeholder/80/80'
+      text: "I had a hair transplant with Marcia and I'm on my 3rd week. So far the reception, customer service and professionalism is excellent. No delays and everything is going according to the plan. So far I'm very satisfied with all the treatments received.",
+      image: googleMapLogo,
+      reviewSource: 'Google Maps',
+      reviewUrl: 'https://share.google/0BeA90tdTf0CUJttO'
     },
     {
-      name: 'Rebecca T.',
-      location: 'Washington DC',
-      procedure: 'Rhinoplasty',
+      name: 'SIMBA 20 ',
+      location: 'Addis Ababa',
+      procedure: 'Plastic Surgery',
       rating: 5,
-      text: 'As an Ethiopian-American, I wanted to work with surgeons who understand my features. The results are perfect - enhanced but still authentically me.',
-      image: '/api/placeholder/80/80'
+      text: "Thank you Dr. Tewodros mesele from the bottom of my heart for the amazing care you gave me during my surgery. Your skill, kindness, and hard work have helped me so much, and I am very thankful for all you did. When I first came to you, I was nervous, but you made me feel safe. You explained everything about the surgery in a way I could understand and answered all my questions with patience... The surgery went well, and I know it's because of how good you are at your job...",
+      image: googleMapLogo,
+      reviewSource: 'Facebook',
+      reviewUrl: 'https://share.google/NdOKW8umY6hmpW67x'
     },
     {
-      name: 'Michael H.',
+      name: 'Fasil A.',
+      location: 'Addis Ababa',
+      procedure: 'Hair Transplant',
+      rating: 5,
+      text: 'In this center the doctors and staff are kind, treatment also very hygienic. We are satisfied with the atmosphere of the clinic',
+      image: googleMapLogo,
+      reviewSource: 'Google Maps',
+      reviewUrl: 'https://share.google/AckIdKdVTAdojCUJZ'
+    },
+    {
+      name: 'Hanna Lemma',
+      location: 'Addis Ababa',
+      procedure: 'Plastic Surgery',
+      rating: 5,
+      text: 'I had my surgery 7 months ago and I am satisfied with the result. Highly recommended.',
+      image: googleMapLogo,
+      reviewSource: 'Google Maps',
+      reviewUrl: 'https://share.google/JnWV6SVEyhdlzScNU'
+    },
+    {
+      name: 'Meron Tademe',
+      location: 'Addis Ababa',
+      procedure: 'Plastic Surgery',
+      rating: 5,
+      text: 'በዚህ ሆስፒታል የተመለከትኩት በጣም ጥሩ የሆነ የህክምና አገልግሎት ስለምትሰጡ በዚሁ ቀጥሉ Best docters, best service ,fair price',
+      image: googleMapLogo,
+      reviewSource: 'Facebook',
+      reviewUrl: 'https://share.google/J4JWesTafxhjdqRAJ'
+    },
+    {
+      name: 'Abdulahi Mahamud',
       location: 'Addis Ababa',
       procedure: 'Orthopedic Surgery',
       rating: 5,
-      text: 'After my knee replacement, I can finally enjoy life pain-free. The rehabilitation program was excellent and the staff supported me every step of the way.',
-      image: '/api/placeholder/80/80'
-    },
-    {
-      name: 'Fatima A.',
-      location: 'London',
-      procedure: 'Tummy Tuck',
-      rating: 5,
-      text: 'The combination of expert surgical skill and genuine care made this the best decision I ever made. Six months later, I feel more confident than ever.',
-      image: '/api/placeholder/80/80'
-    },
-    {
-      name: 'Daniel W.',
-      location: 'Addis Ababa',
-      procedure: 'Facial Rejuvenation',
-      rating: 5,
-      text: 'The non-surgical treatments gave me exactly the refresh I was looking for. Natural results that took years off my appearance without looking overdone.',
-      image: '/api/placeholder/80/80'
+      text: 'I like the Orthopedic department; thank you',
+      image: googleMapLogo,
+      reviewSource: 'Google Maps',
+      reviewUrl: 'https://share.google/Tk66ATWASNEb0No7d'
     }
   ];
 
@@ -71,7 +84,11 @@ const TestimonialsSection = () => {
         {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="card-luxury p-8 hover-lift">
+            <Card 
+              key={index} 
+              className="card-luxury p-8 hover-lift cursor-pointer group"
+              onClick={() => window.open(testimonial.reviewUrl, '_blank')}
+            >
               {/* Quote Icon */}
               <div className="flex items-start justify-between mb-4">
                 <Quote className="w-8 h-8 text-primary/30" />
@@ -89,12 +106,14 @@ const TestimonialsSection = () => {
 
               {/* Patient Info */}
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-luxury rounded-full flex items-center justify-center">
-                  <span className="text-white font-semibold text-sm">
-                    {testimonial.name.charAt(0)}
-                  </span>
+                <div className="flex items-center">
+                  <img 
+                    src={testimonial.image} 
+                    alt="Review source" 
+                    className="w-8 h-8"
+                  />
                 </div>
-                <div>
+                <div className="flex-1">
                   <div className="font-semibold text-foreground">
                     {testimonial.name}
                   </div>
@@ -106,6 +125,13 @@ const TestimonialsSection = () => {
                   </div>
                 </div>
               </div>
+
+              {/* Hover Text */}
+              <div className="mt-4 text-right">
+                <div className="text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                  Click to view original review →
+                </div>
+              </div>
             </Card>
           ))}
         </div>
@@ -114,8 +140,8 @@ const TestimonialsSection = () => {
         <div className="bg-white rounded-2xl p-8 shadow-lg">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-primary mb-2">4.9/5</div>
-              <div className="text-muted-foreground">Average Rating</div>
+              <div className="text-4xl font-bold text-primary mb-2">50+</div>
+              <div className="text-muted-foreground">Five star reviews</div>
               <div className="flex justify-center mt-2">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-luxury text-luxury" />
@@ -123,11 +149,11 @@ const TestimonialsSection = () => {
               </div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-primary mb-2">250+</div>
+              <div className="text-4xl font-bold text-primary mb-2">80+</div>
               <div className="text-muted-foreground">Patient Reviews</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-primary mb-2">98%</div>
+              <div className="text-4xl font-bold text-primary mb-2">96%+</div>
               <div className="text-muted-foreground">Would Recommend</div>
             </div>
           </div>

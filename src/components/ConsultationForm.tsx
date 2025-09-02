@@ -17,7 +17,11 @@ const ConsultationForm = () => {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    formData.append('access_key', 'YOUR_WEB3FORMS_ACCESS_KEY'); // Placeholder
+    // Add these to your formData before sending
+    formData.append('from_name', 'Marcia Surgical Center Website');
+    formData.append('subject', 'New Consultation Request'); 
+    formData.append('replyto', formData.get('email')); 
+    formData.append('access_key', '1d7193c6-2da6-454b-a94c-c01f0fe83b1d'); // Replace with your actual key
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -101,7 +105,7 @@ const ConsultationForm = () => {
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-primary" />
-                      <span>+251-11-XXX-XXXX</span>
+                      <span>+251-(906) 65-55-55</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Mail className="w-4 h-4 text-primary" />

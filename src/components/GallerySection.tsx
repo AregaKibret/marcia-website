@@ -2,7 +2,18 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-
+import ayishaLipAugmentationBefore from '@/assets/gallery/ayisha-lip-before.jpg';
+import ayishaLipAugmentationAfter from '@/assets/gallery/ayisha-lip-after.jpg';
+import breastAugmentationBefore from '@/assets/gallery/breast-augmentation-before.jpg';
+import breastAugmentationAfter from '@/assets/gallery/breast-augmentation-after.jpg';
+import tummyTuckBefore from '@/assets/gallery/tummy-before.jpg';
+import tummyTuckAfter from '@/assets/gallery/tummy-after.jpg';
+import hairBefore from '@/assets/gallery/hair-before.jpg';
+import hairAfter from '@/assets/gallery/hair-after.jpg';
+import blepharoplastyBefore from '@/assets/gallery/bleph-before.jpg';
+import blepharoplastyAfter from '@/assets/gallery/bleph-after.jpg';
+import clubfootBefore from '@/assets/gallery/clubfoot-before.jpg';
+import clubfootAfter from '@/assets/gallery/clubfoot-after.jpg';
 const GallerySection = () => {
   const [activeCategory, setActiveCategory] = useState('all');
 
@@ -19,50 +30,50 @@ const GallerySection = () => {
     {
       id: 1,
       category: 'facial',
-      title: 'Rhinoplasty Transformation',
-      beforeImage: '/api/placeholder/300/200',
-      afterImage: '/api/placeholder/300/200',
-      description: 'Natural-looking nose reshaping maintaining ethnic features'
+      title: 'Lip Augmentation',
+      beforeImage: ayishaLipAugmentationBefore,
+      afterImage: ayishaLipAugmentationAfter,
+      description: 'Natural-looking lip augmentation'
     },
     {
       id: 2,
       category: 'breast',
       title: 'Breast Augmentation',
-      beforeImage: '/api/placeholder/300/200',
-      afterImage: '/api/placeholder/300/200',
+      beforeImage: breastAugmentationBefore,
+      afterImage: breastAugmentationAfter,
       description: 'Enhanced natural curves with proportional results'
     },
     {
       id: 3,
       category: 'body',
       title: 'Tummy Tuck Results',
-      beforeImage: '/api/placeholder/300/200',
-      afterImage: '/api/placeholder/300/200',
+      beforeImage: tummyTuckBefore,
+      afterImage: tummyTuckAfter,
       description: 'Dramatic abdominal contouring and core strengthening'
     },
     {
       id: 4,
       category: 'hair',
       title: 'Hair Restoration Success',
-      beforeImage: '/api/placeholder/300/200',
-      afterImage: '/api/placeholder/300/200',
+      beforeImage: hairBefore,
+      afterImage: hairAfter,
       description: 'Natural hairline restoration using FUE technique'
     },
     {
       id: 5,
-      category: 'facial',
-      title: 'Facelift Rejuvenation',
-      beforeImage: '/api/placeholder/300/200',
-      afterImage: '/api/placeholder/300/200',
-      description: 'Youthful appearance restoration with minimal scarring'
+      category: 'blepharoplasty',
+      title: 'Blepharoplasty Rejuvenation',
+      beforeImage: blepharoplastyBefore,
+      afterImage: blepharoplastyAfter,
+      description: 'Enhanced eye appearance with minimal scarring'
     },
     {
       id: 6,
-      category: 'reconstructive',
-      title: 'Reconstructive Success',
-      beforeImage: '/api/placeholder/300/200',
-      afterImage: '/api/placeholder/300/200',
-      description: 'Life-changing reconstructive procedure'
+      category: 'clubfoot',
+      title: 'Clubfoot Reconstruction',
+      beforeImage: clubfootBefore,
+      afterImage: clubfootAfter,
+      description: 'Life-changing clubfoot reconstruction for children'
     }
   ];
 
@@ -156,7 +167,11 @@ const GallerySection = () => {
             <p className="text-muted-foreground mb-6">
               Explore our complete gallery with detailed case studies and patient stories.
             </p>
-            <Button variant="medical" size="lg">
+            <Button 
+              variant="medical" 
+              size="lg"
+              onClick={() => window.location.href = '/gallery'}
+            >
               View Complete Gallery
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>

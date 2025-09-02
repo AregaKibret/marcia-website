@@ -68,15 +68,18 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <MapPin className="w-5 h-5 text-luxury flex-shrink-0" />
-                <span className="text-sm">Bole Road, Addis Ababa, Ethiopia</span>
+                <span className="text-sm">Bole, Behind Dembel City Center
+                  <br />
+                  Addis Ababa, Ethiopia
+                </span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-luxury flex-shrink-0" />
-                <span className="text-sm">+251-11-XXX-XXXX</span>
+                <span className="text-sm">+251-(906) 65-55-55</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-luxury flex-shrink-0" />
-                <span className="text-sm">info@marciasurgical.com</span>
+                <span className="text-sm">ethiosurgery@marcia.com</span>
               </div>
             </div>
 

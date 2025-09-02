@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
 
@@ -7,14 +7,52 @@ const Navigation = () => {
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
+  // Handle scrolling to anchor sections when page loads
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      // Remove the # from the hash
+      const targetId = hash.substring(1);
+      const targetElement = document.getElementById(targetId);
+      
+      if (targetElement) {
+        // Small delay to ensure the page is fully loaded
+        setTimeout(() => {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    }
+  }, []);
+
+  const handleNavigation = (href: string) => {
+    // If it's an anchor link (contains #), handle it specially
+    if (href.includes('#')) {
+      const [path, anchor] = href.split('#');
+      
+      // If we're already on the home page, just scroll to the anchor
+      if (window.location.pathname === '/' || window.location.pathname === '') {
+        const element = document.getElementById(anchor);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // If we're on a different page, navigate to home page first
+        window.location.href = href;
+      }
+    } else {
+      // Regular page navigation
+      window.location.href = href;
+    }
+  };
+
   const navigationItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
+    { name: 'Home', href: '/' },
+    { name: 'About', href: '/#about' },
     { name: 'Services', href: '/services' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'Team', href: '#team' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' }
+    { name: 'Gallery', href: '/#gallery' },
+    { name: 'Team', href: '/#team' },
+    { name: 'Testimonials', href: '/#testimonials' },
+    { name: 'Contact', href: '/contact-new' }
   ];
 
   return (
@@ -25,7 +63,7 @@ const Navigation = () => {
           <div className="flex items-center space-x-6">
             <div className="flex items-center space-x-2">
               <Phone className="w-4 h-4" />
-              <span>+251-11-XXX-XXXX</span>
+              <span>+251-(906) 65-55-55</span>
             </div>
             <div className="flex items-center space-x-2">
               <MapPin className="w-4 h-4" />
@@ -55,14 +93,14 @@ const Navigation = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-8">
               {navigationItems.map((item) => (
-                <a
+                <button
                   key={item.name}
-                  href={item.href}
-                  className="text-foreground hover:text-primary transition-colors duration-300 font-medium relative group"
+                  onClick={() => handleNavigation(item.href)}
+                  className="text-foreground hover:text-primary transition-colors duration-300 font-medium relative group bg-transparent border-none cursor-pointer"
                 >
                   {item.name}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-                </a>
+                </button>
               ))}
             </div>
 
@@ -102,14 +140,16 @@ const Navigation = () => {
             <div className="lg:hidden border-t">
               <div className="px-2 pt-2 pb-3 space-y-1 bg-white">
                 {navigationItems.map((item) => (
-                  <a
+                  <button
                     key={item.name}
-                    href={item.href}
-                    className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent/50 rounded-md transition-colors duration-300"
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      handleNavigation(item.href);
+                    }}
+                    className="block w-full text-left px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent/50 rounded-md transition-colors duration-300 bg-transparent border-none cursor-pointer"
                   >
                     {item.name}
-                  </a>
+                  </button>
                 ))}
                 <div className="pt-4 space-y-2">
                   <Button 

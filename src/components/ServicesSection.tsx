@@ -111,7 +111,7 @@ const ServicesSection = () => {
 
         {/* CTA Section */}
         <div className="text-center">
-          <div className="bg-gradient-luxury p-8 rounded-2xl text-white">
+          <div className="bg-gradient-luxury p-8 rounded-2xl text-primary">
             <h3 className="text-2xl font-heading font-semibold mb-4">
               Not sure which service is right for you?
             </h3>

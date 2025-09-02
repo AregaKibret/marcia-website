@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Award, Users, Globe, Shield, Heart, Star } from 'lucide-react';
-import facilityImage from '@/assets/facility-exterior.jpg';
-import operatingRoomImage from '@/assets/operating-room.jpg';
+import facilityImage from '@/assets/lobby.jpg';
+import operatingRoomImage from '@/assets/operating-room-2.jpg';
 
 const AboutSection = () => {
   const values = [

@@ -2,6 +2,12 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Award, GraduationCap, MapPin } from 'lucide-react';
 import doctorPortrait from '@/assets/doctor-portrait.jpg';
+import drted from '@/assets/team/ted.jpg';
+import drbirhanu from '@/assets/team/birhanu.png';
+import drmelesse from '@/assets/team/melesse.jpg';
+import girma from '@/assets/team/girma.jpg';
+import drhiwot from '@/assets/team/dr-hiwot.jpg';
+
 import { title } from 'process';
 
 const TeamSection = () => {
@@ -13,7 +19,7 @@ const TeamSection = () => {
       education: 'MD - Stanford University, UC San Francisco School of Medicine',
       experience: '30+ years',
       location: 'Board Certified - Ethiopia',
-      image: '/api/placeholder/400/500',
+      image: drted,
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
@@ -24,7 +30,7 @@ const TeamSection = () => {
       education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
       experience: '15+ years',
       location: 'Board Certified - Ethiopia',
-      image: '/api/placeholder/400/500',
+      image: girma,
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
@@ -35,7 +41,7 @@ const TeamSection = () => {
       education: 'Christian Medical College',
       experience: '12+ years',
       location: 'Board Certified - India & Ethiopia',
-      image: '/api/placeholder/400/500',
+      image: drbirhanu,
       quote: 'Precision and compassion guide every procedure. I believe in treating not just the condition, but the whole person.',
       credentials: ['Royal College of Surgeons', 'Ethiopian Orthopedic Surgeons Society']
     },
@@ -46,7 +52,7 @@ const TeamSection = () => {
       education: 'MD - University of Toronto, Fellowship - Hospital for Special Surgery',
       experience: '10+ years',
       location: 'Board Certified - Canada & Ethiopia',
-      image: '/api/placeholder/400/500',
+      image: drmelesse,
       quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
       credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
     },
@@ -57,7 +63,7 @@ const TeamSection = () => {
       education: 'MD - University of Toronto, Fellowship - Hospital for Special Surgery',
       experience: '10+ years',
       location: 'Board Certified - Canada & Ethiopia',
-      image: '/api/placeholder/400/500',
+      image: drhiwot,
       quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
       credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
 
@@ -150,7 +156,7 @@ const TeamSection = () => {
         </div>
 
         {/* Team CTA */}
-        <div className="bg-gradient-luxury rounded-3xl p-8 text-white text-center">
+        <div className="bg-gradient-luxury rounded-3xl p-8 text-primary text-center">
           <h3 className="text-2xl font-heading font-semibold mb-4">
             Schedule a Consultation
           </h3>
@@ -159,10 +165,10 @@ const TeamSection = () => {
             treatment options for your unique needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="luxury" size="lg" className="bg-white text-primary hover:bg-white/90">
+            <Button variant="luxury" size="lg" className="bg-primary text-white hover:bg-primary/90">
               Book Consultation
             </Button>
-            <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary">
+            <Button variant="outline" size="lg" className="border-white text-primary hover:bg-white hover:text-primary">
               Virtual Meeting
             </Button>
           </div>

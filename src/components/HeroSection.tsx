@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Award, Shield, Users } from 'lucide-react';
-import heroImage from '@/assets/hero-medical-team.jpg';
+import heroImage from '@/assets/surgery.jpg';
 
 const HeroSection = () => {
   return (
