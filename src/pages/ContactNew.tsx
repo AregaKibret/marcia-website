@@ -55,10 +55,6 @@ const ContactNewPage = () => {
             </p>
           </div>
         </div>
-      </section>
-
-      {/* Contact Info Cards */}
-      <section className="section-padding">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
             {contactInfo.map((info, index) => {
@@ -159,7 +155,7 @@ const ContactNewPage = () => {
                     For urgent medical situations or post-operative emergencies:
                   </p>
                   <div className="space-y-2">
-                    <p className="text-red-800 font-semibold">+251-11-XXX-XXXX</p>
+                    <p className="text-red-800 font-semibold">+251 (906) 65-55-55</p>
                     <p className="text-sm text-red-700">Available 24/7</p>
                   </div>
                 </CardContent>
