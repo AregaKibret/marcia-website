@@ -1,48 +1,45 @@
 import { Button } from '@/components/ui/button';
-import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Youtube, MessageCircle, Twitter } from 'lucide-react';
+import logoImage from '@/assets/logos/marcia-logo-updated-with-text.png';
 
 const Footer = () => {
   const footerSections = [
     {
       title: 'Services',
       links: [
-        'Plastic Surgery',
-        'Neurosurgery',
-        'Orthopedic Surgery',
-        'Hair Transplantation',
-        'Facial Injectables',
-        'Emergency Services'
+        { name: 'Plastic Surgery', href: '/services' },
+        { name: 'Neurosurgery', href: '/services' },
+        { name: 'Orthopedic Surgery', href: '/services' },
+        { name: 'Hair Transplantation', href: '/services' },
+        { name: 'Facial Injectables', href: '/services' },
+        { name: 'Emergency Services', href: '/services' }
       ]
     },
     {
       title: 'Patient Resources',
       links: [
-        'Before & After Gallery',
-        'Patient Testimonials',
-        'Financing Options',
-        'Pre-Surgery Guide',
-        'Recovery Tips',
-        'Virtual Consultations'
+        { name: 'Before & After Gallery', href: '/gallery' },
+        { name: 'Patient Testimonials', href: '/testimonials' },
+        { name: 'Meet the Team', href: '/team' },
+        { name: 'Contact Us', href: '/contact-new' }
       ]
     },
     {
-      title: 'About',
+      title: 'Legal',
       links: [
-        'Our Story',
-        'Meet the Team',
-        'Certifications',
-        'Safety Standards',
-        'International Patients',
-        'Careers'
+        { name: 'Privacy Policy', href: '/privacy-policy' },
+        { name: 'Terms of Service', href: '/terms-of-service' },
+        { name: 'Medical Disclaimer', href: '/medical-disclaimer' }
       ]
     }
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
-    { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Youtube, href: '#', label: 'YouTube' }
+    { icon: Facebook, href: 'https://facebook.com/SurgicalCenter', label: 'Facebook' },
+    { icon: Instagram, href: 'https://instagram.com/marcia_surgical_center', label: 'Instagram' },
+    { icon: MessageCircle, href: 'https://t.me/MarciaSurgery', label: 'Telegram' },
+    { icon: Twitter, href: 'https://twitter.com/MarciaCenter', label: 'X (Twitter)' },
+    { icon: Youtube, href: 'https://tiktok.com/@marciasurgicalcenter', label: 'TikTok' }
   ];
 
   return (
@@ -52,12 +49,22 @@ const Footer = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
           {/* Brand Section */}
           <div className="lg:col-span-2">
-            <h3 className="text-3xl font-heading font-bold mb-4">
-              MARCIA
-              <span className="block text-lg font-normal text-luxury tracking-widest">
-                SURGICAL CENTER
-              </span>
-            </h3>
+            <div className="mb-6">
+              <div 
+                className="inline-block p-2 sm:p-3 rounded-xl"
+                style={{
+                  background: 'white',
+                  WebkitMaskImage: 'radial-gradient(circle at center, black 95%, rgba(0,0,0,0) 100%)',
+                  maskImage: 'radial-gradient(circle at center, black 95%, rgba(0,0,0,0) 100%)'
+                }}
+              >
+                <img 
+                  src={logoImage} 
+                  alt="Marcia Surgical Center" 
+                  className="h-16 sm:h-20 w-auto object-contain"
+                />
+              </div>
+            </div>
             <p className="text-gray-300 leading-relaxed mb-6">
               Leading the future of surgical excellence in Ethiopia. We combine 
               international expertise with compassionate care to deliver 
@@ -75,11 +82,11 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-luxury flex-shrink-0" />
-                <span className="text-sm">+251-(906) 65-55-55</span>
+                <span className="text-sm">+251115579490</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-luxury flex-shrink-0" />
-                <span className="text-sm">ethiosurgery@marcia.com</span>
+                <span className="text-sm">info@ethiosurgery.com</span>
               </div>
             </div>
 
@@ -91,6 +98,8 @@ const Footer = () => {
                   <a
                     key={index}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={social.label}
                     className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-luxury hover:scale-110 transition-all duration-300"
                   >
@@ -111,10 +120,10 @@ const Footer = () => {
                 {section.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
                     <a
-                      href="#"
+                      href={link.href}
                       className="text-gray-300 hover:text-luxury transition-colors duration-300 text-sm"
                     >
-                      {link}
+                      {link.name}
                     </a>
                   </li>
                 ))}
@@ -177,13 +186,13 @@ const Footer = () => {
               © 2024 Marcia Surgical Center. All rights reserved.
             </div>
             <div className="flex space-x-6 text-sm">
-              <a href="#" className="text-gray-400 hover:text-luxury transition-colors">
+              <a href="/privacy-policy" className="text-gray-400 hover:text-luxury transition-colors">
                 Privacy Policy
               </a>
-              <a href="#" className="text-gray-400 hover:text-luxury transition-colors">
+              <a href="/terms-of-service" className="text-gray-400 hover:text-luxury transition-colors">
                 Terms of Service
               </a>
-              <a href="#" className="text-gray-400 hover:text-luxury transition-colors">
+              <a href="/medical-disclaimer" className="text-gray-400 hover:text-luxury transition-colors">
                 Medical Disclaimer
               </a>
             </div>

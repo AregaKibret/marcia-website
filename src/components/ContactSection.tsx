@@ -1,10 +1,68 @@
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 import { MapPin, Phone, Mail, Clock, MessageCircle, Calendar } from 'lucide-react';
 
 const ContactSection = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('email') as string;
+    const phone = formData.get('phone') as string;
+
+    // Validate that at least one contact method is provided
+    if (!email && !phone) {
+      toast({
+        title: "Contact Information Required",
+        description: "Please provide either an email address or phone number.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
+    // Add these to your formData before sending
+    formData.append('from_name', 'Marcia Surgical Center Website');
+    formData.append('subject', 'New Consultation Request'); 
+    formData.append('replyto', email || phone); 
+    formData.append('access_key', '1d7193c6-2da6-454b-a94c-c01f0fe83b1d');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast({
+          title: "Consultation Request Sent",
+          description: "We'll contact you within 24 hours to confirm your appointment.",
+        });
+        (e.target as HTMLFormElement).reset();
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Please try again or call us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const contactInfo = [
     {
       icon: MapPin,
@@ -16,7 +74,7 @@ const ContactSection = () => {
     {
       icon: Phone,
       title: 'Phone',
-      info: '+251-(906) 65-55-55',
+      info: '+251115579490',
       detail: '24/7 Emergency Line',
       color: 'from-medical-teal to-primary'
     },
@@ -81,51 +139,46 @@ const ContactSection = () => {
             <h3 className="text-2xl font-heading font-semibold mb-6">
               Schedule Your Consultation
             </h3>
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">First Name</label>
-                  <Input placeholder="Enter your first name" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Last Name</label>
-                  <Input placeholder="Enter your last name" />
-                </div>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label className="block text-sm font-medium mb-2">Full Name</label>
+                <Input name="name" placeholder="Enter your full name" required />
               </div>
               
               <div>
                 <label className="block text-sm font-medium mb-2">Email</label>
-                <Input type="email" placeholder="your.email@example.com" />
+                <Input name="email" type="email" placeholder="your.email@example.com" />
               </div>
               
               <div>
                 <label className="block text-sm font-medium mb-2">Phone</label>
-                <Input type="tel" placeholder="+251-906-65-55-55" />
+                <Input name="phone" type="tel" placeholder="+251115579490" />
               </div>
               
               <div>
                 <label className="block text-sm font-medium mb-2">Procedure of Interest</label>
-                <select className="w-full h-12 px-3 rounded-lg border border-input bg-background">
-                  <option>Select a procedure</option>
-                  <option>Plastic & Reconstructive Surgery</option>
-                  <option>Neurosurgery</option>
-                  <option>Orthopedic Surgery</option>
-                  <option>Hair Transplantation</option>
-                  <option>Facial Injectables</option>
-                  <option>Other/Consultation</option>
+                <select name="procedure" className="w-full h-12 px-3 rounded-lg border border-input bg-background" required>
+                  <option value="">Select a procedure</option>
+                  <option value="plastic-reconstructive">Plastic & Reconstructive Surgery</option>
+                  <option value="neurosurgery">Neurosurgery</option>
+                  <option value="orthopedic">Orthopedic Surgery</option>
+                  <option value="hair-transplant">Hair Transplantation</option>
+                  <option value="facial-injectables">Facial Injectables</option>
+                  <option value="other">Other/Consultation</option>
                 </select>
               </div>
               
               <div>
                 <label className="block text-sm font-medium mb-2">Message</label>
                 <Textarea 
+                  name="message"
                   placeholder="Tell us about your goals and any questions you have..."
                   rows={4}
                 />
               </div>
               
-              <Button variant="medical" size="lg" className="w-full">
-                Send Consultation Request
+              <Button type="submit" variant="medical" size="lg" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? 'Sending...' : 'Send Consultation Request'}
               </Button>
             </form>
           </Card>
@@ -149,14 +202,32 @@ const ContactSection = () => {
               })}
             </div>
 
-            {/* Map Placeholder */}
+            {/* Google Maps */}
             <Card className="card-luxury p-6">
               <h4 className="font-semibold mb-4">Our Location</h4>
-              <div className="bg-accent/20 rounded-lg h-48 flex items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="w-12 h-12 text-primary mx-auto mb-2" />
-                  <p className="text-muted-foreground">Interactive Map</p>
-                  <p className="text-sm text-muted-foreground">Bole, Behind Dembel City Center</p>
+              <div className="rounded-lg overflow-hidden relative min-h-[300px]">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.8364688865813!2d38.7623651!3d9.0046302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b8556f70be697%3A0xbe2c537d3c3460c9!2sMarcia%20Surgical%20Center!5e0!3m2!1sen!2set!4v1700000000000!5m2!1sen!2set" 
+                  className="w-full h-[300px] border-0"
+                  allowFullScreen={true}
+                  loading="eager"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Marcia Surgical Center Location"
+                  onError={(e) => {
+                    console.log('Map failed to load:', e);
+                    e.currentTarget.style.display = 'none';
+                    const fallback = e.currentTarget.parentElement?.querySelector('.map-fallback');
+                    if (fallback) (fallback as HTMLElement).style.display = 'flex';
+                  }}
+                ></iframe>
+                
+                {/* Fallback content if map fails to load */}
+                <div className="map-fallback absolute inset-0 bg-gray-100 rounded-lg flex items-center justify-center" style={{ display: 'none' }}>
+                  <div className="text-center">
+                    <MapPin className="w-12 h-12 text-primary mx-auto mb-2" />
+                    <p className="text-muted-foreground">Interactive Map</p>
+                    <p className="text-sm text-muted-foreground">Bole, Behind Dembel City Center</p>
+                  </div>
                 </div>
               </div>
             </Card>
@@ -167,6 +238,16 @@ const ContactSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {quickActions.map((action, index) => {
             const IconComponent = action.icon;
+            const handleAction = () => {
+              if (action.title === 'Book Appointment') {
+                document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+              } else if (action.title === 'WhatsApp Chat') {
+                window.open('https://wa.me/251930109751', '_blank');
+              } else if (action.title === 'Emergency Line') {
+                window.open('tel:+251115579490', '_self');
+              }
+            };
+            
             return (
               <Card key={index} className="card-luxury p-6 text-center hover-lift group cursor-pointer">
                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
@@ -174,7 +255,7 @@ const ContactSection = () => {
                 </div>
                 <h4 className="font-heading font-semibold mb-2">{action.title}</h4>
                 <p className="text-muted-foreground text-sm mb-4">{action.description}</p>
-                <Button variant={action.variant} size="sm" className="w-full">
+                <Button variant={action.variant} size="sm" className="w-full" onClick={handleAction}>
                   {action.action}
                 </Button>
               </Card>

@@ -7,58 +7,58 @@ import { Star, Quote } from 'lucide-react';
 const Testimonials = () => {
   const testimonials = [
     {
-      name: 'Sarah Johnson',
-      location: 'London, UK',
-      procedure: 'Rhinoplasty',
-      rating: 5,
-      text: 'Dr. Marcia and her team exceeded all my expectations. The care I received was world-class, and the results are exactly what I hoped for. The facility is beautiful and the staff made me feel so comfortable throughout the entire process.',
-      before: 'I was hesitant about traveling for surgery, but the team made everything seamless.',
-      after: 'Six months later, I couldn\'t be happier with my decision and results.'
-    },
-    {
-      name: 'Ahmed Hassan',
-      location: 'Dubai, UAE',
+      name: 'Michael Habte',
+      location: 'Addis Ababa',
       procedure: 'Hair Transplant',
       rating: 5,
-      text: 'Exceptional service from consultation to recovery. The natural-looking results speak for themselves. The team\'s expertise and attention to detail made all the difference.',
-      before: 'I had lost confidence due to hair loss and tried many treatments.',
-      after: 'Now I feel like myself again. The transformation has been life-changing.'
+      text: "I had a hair transplant with Marcia and I'm on my 3rd week. So far the reception, customer service and professionalism is excellent. No delays and everything is going according to the plan. So far I'm very satisfied with all the treatments received.",
+      before: 'I was looking for a reliable hair transplant center in Addis Ababa.',
+      after: 'The process has been smooth and professional from day one.'
     },
     {
-      name: 'Maria Santos',
-      location: 'Addis Ababa, Ethiopia',
-      procedure: 'Breast Augmentation',
+      name: 'SIMBA 20',
+      location: 'Addis Ababa',
+      procedure: 'Plastic Surgery',
       rating: 5,
-      text: 'As a local patient, I can confidently say this is the best surgical facility in Ethiopia. The international standards of care combined with local understanding made this perfect for me.',
-      before: 'I researched extensively and almost traveled abroad for surgery.',
-      after: 'I\'m so glad I found Marcia Surgical Center right here at home.'
+      text: "Thank you Dr. Tewodros mesele from the bottom of my heart for the amazing care you gave me during my surgery. Your skill, kindness, and hard work have helped me so much, and I am very thankful for all you did. When I first came to you, I was nervous, but you made me feel safe. You explained everything about the surgery in a way I could understand and answered all my questions with patience... The surgery went well, and I know it's because of how good you are at your job...",
+      before: 'I was nervous about the surgery and had many questions.',
+      after: 'The surgery went perfectly and I feel confident in my results.'
     },
     {
-      name: 'David Williams',
-      location: 'Toronto, Canada',
+      name: 'Fasil A.',
+      location: 'Addis Ababa',
+      procedure: 'Hair Transplant',
+      rating: 5,
+      text: 'In this center the doctors and staff are kind, treatment also very hygienic. We are satisfied with the atmosphere of the clinic',
+      before: 'I was looking for a clean and professional hair transplant center.',
+      after: 'The hygienic environment and kind staff made the experience excellent.'
+    },
+    {
+      name: 'Hanna Lemma',
+      location: 'Addis Ababa',
+      procedure: 'Plastic Surgery',
+      rating: 5,
+      text: 'I had my surgery 7 months ago and I am satisfied with the result. Highly recommended.',
+      before: 'I was researching plastic surgery options in Ethiopia.',
+      after: 'Seven months later, I am completely satisfied with my results.'
+    },
+    {
+      name: 'Meron Tademe',
+      location: 'Addis Ababa',
+      procedure: 'Plastic Surgery',
+      rating: 5,
+      text: 'በዚህ ሆስፒታል የተመለከትኩት በጣም ጥሩ የሆነ የህክምና አገልግሎት ስለምትሰጡ በዚሁ ቀጥሉ Best docters, best service ,fair price',
+      before: 'I was looking for quality medical care with fair pricing.',
+      after: 'The best doctors, best service, and fair prices exceeded my expectations.'
+    },
+    {
+      name: 'Abdulahi Mahamud',
+      location: 'Addis Ababa',
       procedure: 'Orthopedic Surgery',
       rating: 5,
-      text: 'Dr. Bekele performed my knee replacement surgery with incredible skill. The recovery was smoother than expected, and I\'m back to playing tennis pain-free.',
-      before: 'Chronic knee pain was affecting my quality of life significantly.',
-      after: 'Three months post-surgery, I feel 20 years younger!'
-    },
-    {
-      name: 'Lisa Chen',
-      location: 'Singapore',
-      procedure: 'Facelift',
-      rating: 5,
-      text: 'The comprehensive care and beautiful results made traveling to Ethiopia worth every mile. The team coordinated everything perfectly, from airport pickup to post-surgery care.',
-      before: 'I wanted natural-looking results and was nervous about the procedure.',
-      after: 'The results look so natural that people ask what skincare I use!'
-    },
-    {
-      name: 'Fatima Al-Rashid',
-      location: 'Khartoum, Sudan',
-      procedure: 'Neurosurgery',
-      rating: 5,
-      text: 'Dr. Chen saved my life with his expertise in brain surgery. The precision and care shown throughout my treatment was extraordinary. I can\'t thank the team enough.',
-      before: 'I was facing a complex brain tumor with limited options.',
-      after: 'Six months later, I\'m cancer-free and back to my normal life.'
+      text: 'I like the Orthopedic department; thank you',
+      before: 'I needed orthopedic care and treatment.',
+      after: 'The orthopedic department provided excellent care and service.'
     }
   ];
 
@@ -83,8 +83,8 @@ const Testimonials = () => {
               </span>
             </div>
             <h1 className="text-4xl lg:text-5xl font-heading font-bold mb-6">
-              Real Results, <br />
-              <span className="text-primary">Real Stories</span>
+              Real Results <span className="text-secondary">|</span>  
+              <span className="text-primary"> Real Stories</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               Discover how our patients' lives have been transformed through world-class surgical care. 
@@ -167,7 +167,15 @@ const Testimonials = () => {
             <p className="text-xl mb-8 text-white/90">
               Join hundreds of satisfied patients who chose Marcia Surgical Center for their surgical needs.
             </p>
-            <Button variant="secondary" size="lg">
+            <Button variant="secondary" size="lg" onClick={() => {
+              if (window.location.pathname === '/' || window.location.pathname === '') {
+                // We're on the home page, scroll to consultation section
+                document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                // We're on a different page, navigate to home page with consultation hash
+                window.location.href = '/#consultation';
+              }
+            }}>
               Schedule Your Consultation
             </Button>
           </div>

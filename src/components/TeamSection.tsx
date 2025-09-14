@@ -146,7 +146,15 @@ const TeamSection = () => {
                 </div>
 
                 {/* View Profile Button */}
-                <Button variant="outline" size="sm" className="w-full group/btn">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="w-full group/btn"
+                  onClick={() => {
+                    const memberId = member.name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                    window.location.href = `/team/${memberId}`;
+                  }}
+                >
                   View Full Profile
                   <ExternalLink className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
                 </Button>
@@ -164,12 +172,20 @@ const TeamSection = () => {
             Meet with our specialists to discuss your goals and learn about the best 
             treatment options for your unique needs.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="luxury" size="lg" className="bg-primary text-white hover:bg-primary/90">
+          <div className="flex justify-center">
+            <Button 
+              variant="luxury" 
+              size="lg" 
+              className="bg-primary text-white hover:bg-primary/90"
+              onClick={() => {
+                if (window.location.pathname === '/' || window.location.pathname === '') {
+                  document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  window.location.href = '/#consultation';
+                }
+              }}
+            >
               Book Consultation
-            </Button>
-            <Button variant="outline" size="lg" className="border-white text-primary hover:bg-white hover:text-primary">
-              Virtual Meeting
             </Button>
           </div>
         </div>

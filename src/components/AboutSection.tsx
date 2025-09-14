@@ -66,10 +66,24 @@ const AboutSection = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button variant="medical" size="lg">
+              <Button 
+                variant="medical" 
+                size="lg"
+                onClick={() => window.location.href = '/our-story'}
+              >
                 Learn Our Story
               </Button>
-              <Button variant="outline" size="lg">
+              <Button 
+                variant="outline" 
+                size="lg"
+                onClick={() => {
+                  if (window.location.pathname === '/' || window.location.pathname === '') {
+                    document.getElementById('team')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    window.location.href = '/#team';
+                  }
+                }}
+              >
                 Meet Our Team
               </Button>
             </div>

@@ -5,6 +5,7 @@ import { ArrowRight, Brain, Bone, Heart, Scissors, Syringe, TestTube, AlertCircl
 const ServicesSection = () => {
   const services = [
     {
+      id: 'plastic-reconstructive',
       icon: Scissors,
       title: 'Plastic & Reconstructive Surgery',
       description: 'Expert cosmetic and reconstructive procedures to enhance your natural beauty and restore function.',
@@ -12,6 +13,15 @@ const ServicesSection = () => {
       color: 'from-primary to-primary-700'
     },
     {
+      id: 'hair-transplantation',
+      icon: Heart,
+      title: 'Hair Transplantation',
+      description: 'Natural-looking hair restoration using the latest FUE and FUT techniques.',
+      procedures: ['FUE Hair Transplant', 'FUT Hair Transplant', 'Beard Transplant', 'Eyebrow Restoration'],
+      color: 'from-luxury to-primary'
+    },
+    {
+      id: 'neurosurgery',
       icon: Brain,
       title: 'Neurosurgery',
       description: 'Advanced neurological procedures performed by highly specialized surgeons using cutting-edge technology.',
@@ -19,18 +29,12 @@ const ServicesSection = () => {
       color: 'from-medical-navy to-primary'
     },
     {
+      id: 'orthopedic-surgery',
       icon: Bone,
       title: 'Orthopedic Surgery',
       description: 'Comprehensive bone and joint care to restore mobility and eliminate pain.',
       procedures: ['Joint Replacement', 'Sports Medicine', 'Trauma Surgery', 'Arthroscopy'],
       color: 'from-primary-700 to-medical-navy'
-    },
-    {
-      icon: Heart,
-      title: 'Hair Transplantation',
-      description: 'Natural-looking hair restoration using the latest FUE and FUT techniques.',
-      procedures: ['FUE Hair Transplant', 'FUT Hair Transplant', 'Beard Transplant', 'Eyebrow Restoration'],
-      color: 'from-luxury to-primary'
     },
     {
       icon: Syringe,
@@ -68,7 +72,17 @@ const ServicesSection = () => {
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (
-              <Card key={index} className="card-luxury p-8 hover-lift group cursor-pointer">
+              <Card 
+                key={index} 
+                className="card-luxury p-8 hover-lift group cursor-pointer transition-all duration-300 hover:shadow-lg"
+                onClick={() => {
+                  if (service.id) {
+                    window.location.href = `/services#${service.id}`;
+                  } else {
+                    window.location.href = '/services';
+                  }
+                }}
+              >
                 {/* Service Icon */}
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <IconComponent className="w-8 h-8 text-white" />
@@ -100,10 +114,10 @@ const ServicesSection = () => {
                 </ul>
 
                 {/* Learn More Link */}
-                <Button variant="ghost" className="p-0 h-auto text-primary group/btn">
-                  Learn More
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                </Button>
+                <div className="flex items-center text-primary font-medium group-hover:text-primary/80 transition-colors">
+                  <span>Learn More</span>
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </div>
               </Card>
             );
           })}
@@ -118,7 +132,18 @@ const ServicesSection = () => {
             <p className="text-lg mb-6 opacity-90">
               Schedule a consultation with our specialists to discuss your goals and options.
             </p>
-            <Button variant="luxury" size="lg" className="bg-white text-primary hover:bg-white/90">
+            <Button 
+              variant="luxury" 
+              size="lg" 
+              className="bg-white text-primary hover:bg-white/90"
+              onClick={() => {
+                if (window.location.pathname === '/' || window.location.pathname === '') {
+                  document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  window.location.href = '/#consultation';
+                }
+              }}
+            >
               Schedule Consultation
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>

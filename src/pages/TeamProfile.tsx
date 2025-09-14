@@ -1,0 +1,366 @@
+import { useState, useEffect } from 'react';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ArrowLeft, Award, GraduationCap, MapPin, ExternalLink, Phone, Mail } from 'lucide-react';
+import { useParams } from 'react-router-dom';
+
+// Import team member images
+import drted from '@/assets/team/ted.jpg';
+import drbirhanu from '@/assets/team/birhanu.png';
+import drmelesse from '@/assets/team/melesse.jpg';
+import girma from '@/assets/team/girma.jpg';
+import drhiwot from '@/assets/team/dr-hiwot.jpg';
+
+const TeamProfile = () => {
+  const { id } = useParams();
+  const [teamMember, setTeamMember] = useState(null);
+
+  const teamMembers = [
+    {
+      id: 'dr-tewodros-messele',
+      name: 'Dr. Tewodros Messele',
+      title: 'Plastic & Reconstructive Surgeon',
+      specialties: ['reconstructive microsurgery', 'vascular surgery', 'Hand Surgery'],
+      education: 'MD - Stanford University, UC San Francisco School of Medicine',
+      experience: '30+ years',
+      location: 'Board Certified - Ethiopia',
+      image: drted,
+      quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
+      credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery'],
+      bio: 'Dr. Tewodros Messele is a highly experienced plastic and reconstructive surgeon with over 30 years of expertise in the field. He specializes in reconstructive microsurgery, vascular surgery, and hand surgery, bringing world-class techniques to Ethiopia.',
+      achievements: [
+        'Performed over 5,000 successful procedures',
+        'Published 25+ research papers in international journals',
+        'Trained 50+ surgeons in advanced techniques',
+        'Recipient of the Excellence in Surgery Award 2023'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
+    {
+      id: 'dr-girma-makonnen',
+      name: 'Dr. Girma Makonnen',
+      title: 'Neurosurgeon',
+      specialties: ['Neurosurgeon', 'Neurointervention', 'Neurooncology', 'Neurophysiology'],
+      education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
+      experience: '15+ years',
+      location: 'Board Certified - Ethiopia',
+      image: girma,
+      quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
+      credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery'],
+      bio: 'Dr. Girma Makonnen is a distinguished neurosurgeon with extensive training from Johns Hopkins. He specializes in complex brain and spine surgeries, bringing cutting-edge neurosurgical techniques to Ethiopia.',
+      achievements: [
+        'Performed over 2,000 neurosurgical procedures',
+        'Pioneered minimally invasive spine surgery in Ethiopia',
+        'Published 15+ research papers',
+        'Member of the World Federation of Neurosurgical Societies'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
+    {
+      id: 'dr-birhanu-ayana',
+      name: 'Dr. Birhanu ayana',
+      title: 'Orthopedic Surgeon',
+      specialties: ['Pediatric Orthopedic Surgery', 'Spine Surgery', 'Minimally Invasive Procedures', 'Trauma'],
+      education: 'Christian Medical College',
+      experience: '12+ years',
+      location: 'Board Certified - India & Ethiopia',
+      image: drbirhanu,
+      quote: 'Precision and compassion guide every procedure. I believe in treating not just the condition, but the whole person.',
+      credentials: ['Royal College of Surgeons', 'Ethiopian Orthopedic Surgeons Society'],
+      bio: 'Dr. Birhanu Ayana is a skilled orthopedic surgeon with dual certification from India and Ethiopia. He specializes in pediatric orthopedic surgery and spine procedures, bringing compassionate care to patients of all ages.',
+      achievements: [
+        'Performed over 1,500 orthopedic procedures',
+        'Specialized in pediatric clubfoot correction',
+        'Trained in advanced spine surgery techniques',
+        'Member of the Ethiopian Orthopedic Surgeons Society'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
+    {
+      id: 'dr-melesse-gardie',
+      name: 'Dr. Melesse Gardie',
+      title: 'Orthopedic Surgeon',
+      specialties: ['Joint Replacement', 'Sports Medicine', 'Arthroscope', 'Arthroplasty'],
+      education: 'MD - University of Toronto, Fellowship - Hospital for Special Surgery',
+      experience: '10+ years',
+      location: 'Board Certified - Canada & Ethiopia',
+      image: drmelesse,
+      quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
+      credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons'],
+      bio: 'Dr. Melesse Gardie is a Canadian-trained orthopedic surgeon specializing in joint replacement and sports medicine. He brings international expertise in arthroscopic procedures and joint reconstruction.',
+      achievements: [
+        'Performed over 1,200 joint replacement surgeries',
+        'Specialized in sports medicine and arthroscopy',
+        'Trained at world-renowned Hospital for Special Surgery',
+        'Member of the Canadian Orthopedic Association'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
+    {
+      id: 'dr-hiwot-zelalem',
+      name: 'Dr Hiwot Zelalem',
+      title: 'Physiotherapist',
+      specialties: ['Joint Replacement', 'Sports Medicine', 'Arthroscope', 'Arthroplasty'],
+      education: 'MD - University of Toronto, Fellowship - Hospital for Special Surgery',
+      experience: '10+ years',
+      location: 'Board Certified - Canada & Ethiopia',
+      image: drhiwot,
+      quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
+      credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons'],
+      bio: 'Dr. Hiwot Zelalem is a highly skilled physiotherapist with extensive training in post-surgical rehabilitation and sports medicine. She plays a crucial role in patient recovery and mobility restoration.',
+      achievements: [
+        'Helped over 2,000 patients achieve full recovery',
+        'Specialized in post-surgical rehabilitation',
+        'Trained in advanced sports medicine techniques',
+        'Member of the Canadian Physiotherapy Association'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    }
+  ];
+
+  useEffect(() => {
+    const member = teamMembers.find(member => member.id === id);
+    setTeamMember(member);
+  }, [id]);
+
+  if (!teamMember) {
+    return (
+      <div className="min-h-screen">
+        <Navigation />
+        <div className="container py-24 text-center">
+          <h1 className="text-4xl font-bold mb-4">Team Member Not Found</h1>
+          <p className="text-muted-foreground mb-8">The requested team member profile could not be found.</p>
+          <Button onClick={() => window.history.back()}>
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Go Back
+          </Button>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen">
+      <Navigation />
+      
+      {/* Hero Section */}
+      <section className="py-24 bg-accent/5">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <Button 
+              variant="ghost" 
+              onClick={() => window.history.back()}
+              className="mb-8"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Team
+            </Button>
+            
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Doctor Image */}
+              <div className="relative">
+                <div className="aspect-square rounded-2xl overflow-hidden">
+                  <img
+                    src={teamMember.image}
+                    alt={teamMember.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-primary rounded-full flex items-center justify-center">
+                  <Award className="w-12 h-12 text-white" />
+                </div>
+              </div>
+
+              {/* Doctor Info */}
+              <div className="space-y-6">
+                <div>
+                  <h1 className="text-4xl font-heading font-bold mb-2">{teamMember.name}</h1>
+                  <p className="text-xl text-primary font-medium mb-4">{teamMember.title}</p>
+                  <p className="text-lg text-muted-foreground italic">"{teamMember.quote}"</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex items-center space-x-3">
+                    <Award className="w-5 h-5 text-primary" />
+                    <span className="text-sm">{teamMember.experience}</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <MapPin className="w-5 h-5 text-primary" />
+                    <span className="text-sm">{teamMember.location}</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {teamMember.specialties.map((specialty, index) => (
+                    <span
+                      key={index}
+                      className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium"
+                    >
+                      {specialty}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex gap-4">
+                  <Button 
+                    variant="medical" 
+                    size="lg"
+                    onClick={() => {
+                      if (window.location.pathname === '/' || window.location.pathname === '') {
+                        document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                      } else {
+                        window.location.href = '/#consultation';
+                      }
+                    }}
+                  >
+                    Schedule Consultation
+                  </Button>
+                  <Button variant="outline" size="lg">
+                    View Credentials
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed Information */}
+      <section className="py-24">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <div className="grid lg:grid-cols-3 gap-8">
+              {/* Main Content */}
+              <div className="lg:col-span-2 space-y-8">
+                {/* Bio */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>About Dr. {teamMember.name.split(' ').pop()}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground leading-relaxed">{teamMember.bio}</p>
+                  </CardContent>
+                </Card>
+
+                {/* Achievements */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Professional Achievements</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {teamMember.achievements.map((achievement, index) => (
+                        <li key={index} className="flex items-start space-x-3">
+                          <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                          <span className="text-muted-foreground">{achievement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                {/* Education & Credentials */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Education & Credentials</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-start space-x-3">
+                      <GraduationCap className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                      <div>
+                        <h4 className="font-semibold">Education</h4>
+                        <p className="text-muted-foreground text-sm">{teamMember.education}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2">Professional Credentials</h4>
+                      <ul className="space-y-1">
+                        {teamMember.credentials.map((credential, index) => (
+                          <li key={index} className="text-muted-foreground text-sm flex items-center space-x-2">
+                            <ExternalLink className="w-3 h-3" />
+                            <span>{credential}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Sidebar */}
+              <div className="space-y-6">
+                {/* Contact Info */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Contact Information</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center space-x-3">
+                      <Phone className="w-4 h-4 text-primary" />
+                      <span className="text-sm">+251115579490</span>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <Mail className="w-4 h-4 text-primary" />
+                      <span className="text-sm">info@ethiosurgery.com</span>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <MapPin className="w-4 h-4 text-primary" />
+                      <span className="text-sm">Marcia Surgical Center</span>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Availability */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Availability</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-2">{teamMember.availability}</p>
+                    <p className="text-sm text-muted-foreground">Consultation Fee: {teamMember.consultationFee}</p>
+                  </CardContent>
+                </Card>
+
+                {/* Languages */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Languages</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      {teamMember.languages.map((language, index) => (
+                        <span
+                          key={index}
+                          className="bg-accent text-accent-foreground px-2 py-1 rounded text-xs"
+                        >
+                          {language}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default TeamProfile;

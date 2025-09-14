@@ -117,7 +117,15 @@ const Team = () => {
                         {member.bio}
                       </p>
                       
-                      <Button variant="outline" className="w-fit">
+                      <Button variant="outline" className="w-fit" onClick={() => {
+                        if (window.location.pathname === '/' || window.location.pathname === '') {
+                          // We're on the home page, scroll to consultation section
+                          document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                          // We're on a different page, navigate to home page with consultation hash
+                          window.location.href = '/#consultation';
+                        }
+                      }}>
                         Schedule Consultation
                       </Button>
                     </div>

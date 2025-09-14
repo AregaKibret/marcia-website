@@ -1,7 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import ContactNew from '@/components/ContactNew';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Facebook, Instagram, MessageCircle, Twitter } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -16,13 +16,13 @@ const ContactNewPage = () => {
     {
       icon: Phone,
       title: 'Call Us',
-      details: ['+251-(906) 65-55-55', '+251-9XX-XXX-XXX (WhatsApp)'],
+      details: ['+251115579490', '+251930109751 (WhatsApp)'],
       action: 'Call Now'
     },
     {
       icon: Mail,
       title: 'Email Us',
-      details: ['ethiosurgery@marcia.com', 'appointments@marciasurgical.com'],
+      details: ['info@ethiosurgery.com', 'appointments@marciasurgical.com'],
       action: 'Send Email'
     },
     {
@@ -75,7 +75,26 @@ const ContactNewPage = () => {
                         </p>
                       ))}
                     </div>
-                    <Button variant="outline" size="sm" className="w-full">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="w-full"
+                      onClick={() => {
+                        if (info.title === 'Visit Our Clinic') {
+                          // Open Google Maps
+                          window.open('https://maps.google.com/?q=Marcia+Surgical+Center+Bole+Addis+Ababa', '_blank');
+                        } else if (info.title === 'Call Us') {
+                          // Open phone dialer
+                          window.open('tel:+251115579490', '_self');
+                        } else if (info.title === 'Email Us') {
+                          // Open email client
+                          window.open('mailto:info@ethiosurgery.com', '_self');
+                        } else if (info.title === 'Opening Hours') {
+                          // Scroll to contact form
+                          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
+                    >
                       {info.action}
                     </Button>
                   </CardContent>
@@ -109,7 +128,7 @@ const ContactNewPage = () => {
                       console.log('Map failed to load:', e);
                       e.currentTarget.style.display = 'none';
                       const fallback = e.currentTarget.parentElement?.querySelector('.map-fallback');
-                      if (fallback) fallback.style.display = 'flex';
+                      if (fallback) (fallback as HTMLElement).style.display = 'flex';
                     }}
                   ></iframe>
                   
@@ -155,7 +174,7 @@ const ContactNewPage = () => {
                     For urgent medical situations or post-operative emergencies:
                   </p>
                   <div className="space-y-2">
-                    <p className="text-red-800 font-semibold">+251 (906) 65-55-55</p>
+                    <p className="text-red-800 font-semibold">+251115579490</p>
                     <p className="text-sm text-red-700">Available 24/7</p>
                   </div>
                 </CardContent>
@@ -170,9 +189,67 @@ const ContactNewPage = () => {
                   <p className="text-sm text-green-700 mb-3">
                     Quick questions? Message us on WhatsApp for immediate assistance.
                   </p>
-                  <Button variant="outline" size="sm" className="border-green-300 text-green-700 hover:bg-green-100">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="border-green-300 text-green-700 hover:bg-green-100"
+                    onClick={() => {
+                      // Open WhatsApp with the phone number
+                      window.open('https://wa.me/251930109751', '_blank');
+                    }}
+                  >
                     Chat on WhatsApp
                   </Button>
+                </CardContent>
+              </Card>
+
+              {/* Social Media */}
+              <Card className="bg-blue-50 border-blue-200">
+                <CardContent className="p-6">
+                  <h3 className="font-heading font-semibold text-lg mb-3 text-blue-800">
+                    Follow Us on Social Media
+                  </h3>
+                  <p className="text-sm text-blue-700 mb-4">
+                    Stay updated with our latest news, patient stories, and health tips.
+                  </p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="border-blue-300 text-blue-700 hover:bg-blue-100"
+                      onClick={() => window.open('https://facebook.com/SurgicalCenter', '_blank')}
+                    >
+                      <Facebook className="w-4 h-4 mr-2" />
+                      Facebook
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="border-blue-300 text-blue-700 hover:bg-blue-100"
+                      onClick={() => window.open('https://instagram.com/marcia_surgical_center', '_blank')}
+                    >
+                      <Instagram className="w-4 h-4 mr-2" />
+                      Instagram
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="border-blue-300 text-blue-700 hover:bg-blue-100"
+                      onClick={() => window.open('https://t.me/MarciaSurgery', '_blank')}
+                    >
+                      <MessageCircle className="w-4 h-4 mr-2" />
+                      Telegram
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="border-blue-300 text-blue-700 hover:bg-blue-100"
+                      onClick={() => window.open('https://twitter.com/MarciaCenter', '_blank')}
+                    >
+                      <Twitter className="w-4 h-4 mr-2" />
+                      X (Twitter)
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 

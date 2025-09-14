@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
+import logoImage from '@/assets/logos/marcia-logo-updated-with-text.png';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -48,7 +52,7 @@ const Navigation = () => {
   const navigationItems = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/#about' },
-    { name: 'Services', href: '/services' },
+    { name: 'Services', href: '/#services' },
     { name: 'Gallery', href: '/#gallery' },
     { name: 'Team', href: '/#team' },
     { name: 'Testimonials', href: '/#testimonials' },
@@ -63,7 +67,7 @@ const Navigation = () => {
           <div className="flex items-center space-x-6">
             <div className="flex items-center space-x-2">
               <Phone className="w-4 h-4" />
-              <span>+251-(906) 65-55-55</span>
+              <span>+251115579490</span>
             </div>
             <div className="flex items-center space-x-2">
               <MapPin className="w-4 h-4" />
@@ -82,12 +86,16 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <h1 className="text-2xl font-heading font-bold text-primary">
-                MARCIA
-                <span className="block text-sm font-normal text-muted-foreground tracking-widest">
-                  SURGICAL CENTER
-                </span>
-              </h1>
+              <button 
+                onClick={() => navigate('/')}
+                className="focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md transition-all duration-200 hover:opacity-80"
+              >
+                <img 
+                  src={logoImage} 
+                  alt="Marcia Surgical Center" 
+                  className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+                />
+              </button>
             </div>
 
             {/* Desktop Navigation */}
@@ -109,14 +117,28 @@ const Navigation = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.location.href = '/services'}
+                onClick={() => {
+                  if (window.location.pathname === '/' || window.location.pathname === '') {
+                    document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    window.location.href = '/#services';
+                  }
+                }}
               >
                 Our Services
               </Button>
               <Button 
                 variant="hero" 
                 size="default"
-                onClick={() => document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => {
+                  if (window.location.pathname === '/' || window.location.pathname === '') {
+                    // We're on the home page, scroll to consultation section
+                    document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    // We're on a different page, navigate to home page with consultation hash
+                    window.location.href = '/#consultation';
+                  }
+                }}
               >
                 Book Appointment
               </Button>
@@ -157,7 +179,11 @@ const Navigation = () => {
                     className="w-full" 
                     onClick={() => {
                       setIsMenuOpen(false);
-                      window.location.href = '/services';
+                      if (window.location.pathname === '/' || window.location.pathname === '') {
+                        document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+                      } else {
+                        window.location.href = '/#services';
+                      }
                     }}
                   >
                     Our Services
@@ -167,7 +193,13 @@ const Navigation = () => {
                     className="w-full" 
                     onClick={() => {
                       setIsMenuOpen(false);
-                      document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                      if (window.location.pathname === '/' || window.location.pathname === '') {
+                        // We're on the home page, scroll to consultation section
+                        document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                      } else {
+                        // We're on a different page, navigate to home page with consultation hash
+                        window.location.href = '/#consultation';
+                      }
                     }}
                   >
                     Book Appointment

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -19,10 +19,24 @@ const Contact = () => {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
+    const email = formData.get('email') as string;
+    const phone = formData.get('phone') as string;
+
+    // Validate that at least one contact method is provided
+    if (!email && !phone) {
+      toast({
+        title: "Contact Information Required",
+        description: "Please provide either an email address or phone number.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
     // Add these to your formData before sending
     formData.append('from_name', 'Marcia Surgical Center Website');
     formData.append('subject', 'New Consultation Request'); 
-    formData.append('replyto', formData.get('email')); 
+    formData.append('replyto', email || phone); 
     formData.append('access_key', '1d7193c6-2da6-454b-a94c-c01f0fe83b1d'); // Replace with your actual key
 
     try {
@@ -63,13 +77,13 @@ const Contact = () => {
     {
       icon: Phone,
       title: 'Call Us',
-      details: ['+251-(906) 65-55-55', '+251-9XX-XXX-XXX (WhatsApp)'],
+      details: ['+251115579490', '+251930109751 (WhatsApp)'],
       action: 'Call Now'
     },
     {
       icon: Mail,
       title: 'Email Us',
-      details: ['ethiosurgery@marcia.com', 'appointments@marciasurgical.com'],
+      details: ['info@ethiosurgery.com', 'appointments@marciasurgical.com'],
       action: 'Send Email'
     },
     {
@@ -151,25 +165,14 @@ const Contact = () => {
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name</Label>
-                      <Input 
-                        id="firstName" 
-                        name="firstName" 
-                        required 
-                        placeholder="John"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
-                      <Input 
-                        id="lastName" 
-                        name="lastName" 
-                        required 
-                        placeholder="Doe"
-                      />
-                    </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Full Name</Label>
+                    <Input 
+                      id="name" 
+                      name="name" 
+                      required 
+                      placeholder="John Doe"
+                    />
                   </div>
 
                   <div className="space-y-2">
@@ -178,7 +181,6 @@ const Contact = () => {
                       id="email" 
                       name="email" 
                       type="email" 
-                      required 
                       placeholder="john@example.com"
                     />
                   </div>
@@ -189,8 +191,7 @@ const Contact = () => {
                       id="phone" 
                       name="phone" 
                       type="tel" 
-                      required 
-                      placeholder="+251-9XX-XXX-XXX"
+                      placeholder="+251115579490"
                     />
                   </div>
 
@@ -213,14 +214,6 @@ const Contact = () => {
                     </Select>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="preferredDate">Preferred Date</Label>
-                    <Input 
-                      id="preferredDate" 
-                      name="preferredDate" 
-                      type="date" 
-                    />
-                  </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="message">Additional Information</Label>
@@ -237,7 +230,7 @@ const Contact = () => {
                     className="w-full" 
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? 'Submitting...' : 'Request Consultation'}
+                    {isSubmitting ? 'Sending...' : 'Request Consultation'}
                   </Button>
                 </form>
               </CardContent>
@@ -263,7 +256,7 @@ const Contact = () => {
                         console.log('Map failed to load:', e);
                         e.currentTarget.style.display = 'none';
                         const fallback = e.currentTarget.parentElement?.querySelector('.map-fallback');
-                        if (fallback) fallback.style.display = 'flex';
+                        if (fallback) (fallback as HTMLElement).style.display = 'flex';
                       }}
                     ></iframe>
                     
@@ -307,7 +300,7 @@ const Contact = () => {
                     For urgent medical situations or post-operative emergencies:
                   </p>
                   <div className="space-y-2">
-                    <p className="text-red-800 font-semibold">+251-11-XXX-XXXX</p>
+                    <p className="text-red-800 font-semibold">+251115579490</p>
                     <p className="text-sm text-red-700">Available 24/7</p>
                   </div>
                 </CardContent>

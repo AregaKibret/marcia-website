@@ -17,10 +17,24 @@ const ContactNew = () => {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
+    const email = formData.get('email') as string;
+    const phone = formData.get('phone') as string;
+
+    // Validate that at least one contact method is provided
+    if (!email && !phone) {
+      toast({
+        title: "Contact Information Required",
+        description: "Please provide either an email address or phone number.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
     // Add these to your formData before sending
     formData.append('from_name', 'Marcia Surgical Center Website');
     formData.append('subject', 'New Contact Message'); 
-    formData.append('replyto', formData.get('email')); 
+    formData.append('replyto', email || phone); 
     formData.append('access_key', '1d7193c6-2da6-454b-a94c-c01f0fe83b1d'); // Replace with your actual key
 
     try {
@@ -106,7 +120,7 @@ const ContactNew = () => {
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-primary" />
-                      <span>+251-(906) 65-55-55</span>
+                      <span>+251115579490</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Mail className="w-4 h-4 text-primary" />
@@ -127,25 +141,14 @@ const ContactNew = () => {
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name</Label>
-                      <Input 
-                        id="firstName" 
-                        name="firstName" 
-                        required 
-                        placeholder="John"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
-                      <Input 
-                        id="lastName" 
-                        name="lastName" 
-                        required 
-                        placeholder="Doe"
-                      />
-                    </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Full Name</Label>
+                    <Input 
+                      id="name" 
+                      name="name" 
+                      required 
+                      placeholder="John Doe"
+                    />
                   </div>
 
                   <div className="space-y-2">
@@ -154,7 +157,6 @@ const ContactNew = () => {
                       id="email" 
                       name="email" 
                       type="email" 
-                      required 
                       placeholder="john@example.com"
                     />
                   </div>
@@ -165,8 +167,7 @@ const ContactNew = () => {
                       id="phone" 
                       name="phone" 
                       type="tel" 
-                      required 
-                      placeholder="+251-9XX-XXX-XXX"
+                      placeholder="+251115579490"
                     />
                   </div>
 
@@ -188,14 +189,6 @@ const ContactNew = () => {
                     </Select>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="preferredContact">Preferred Contact Time</Label>
-                    <Input 
-                      id="preferredContact" 
-                      name="preferredContact" 
-                      type="time" 
-                    />
-                  </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="message">Your Message</Label>
@@ -225,3 +218,4 @@ const ContactNew = () => {
 };
 
 export default ContactNew;
+

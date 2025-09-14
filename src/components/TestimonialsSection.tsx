@@ -1,5 +1,6 @@
 import { Card } from '@/components/ui/card';
-import { Star, Quote } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Star, Quote, ArrowRight } from 'lucide-react';
 import googleMapLogo from '@/assets/logos/google-maps.png';
 
 const TestimonialsSection = () => {
@@ -134,6 +135,19 @@ const TestimonialsSection = () => {
               </div>
             </Card>
           ))}
+        </div>
+
+        {/* See More Testimonials */}
+        <div className="text-center mb-12">
+          <Button 
+            variant="outline" 
+            size="lg"
+            onClick={() => window.location.href = '/testimonials'}
+            className="group"
+          >
+            View All Testimonials
+            <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+          </Button>
         </div>
 
         {/* Trust Indicators */}
