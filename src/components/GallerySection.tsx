@@ -91,8 +91,7 @@ const GallerySection = () => {
             <span className="text-gradient">Gallery</span>
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            See the transformative results achieved by our skilled surgical team. 
-            Each image represents a unique patient journey and outcome.
+            See the transformative results achieved by our skilled surgical team. Each image represents a unique patient journey and outcome.
           </p>
         </div>
 

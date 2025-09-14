@@ -87,7 +87,7 @@ const Navigation = () => {
             {/* Logo */}
             <div className="flex-shrink-0">
               <button 
-                onClick={() => navigate('/')}
+                onClick={() => handleNavigation('/')}
                 className="focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md transition-all duration-200 hover:opacity-80"
               >
                 <img 

@@ -100,10 +100,10 @@ const AboutSection = () => {
                 />
                 <div className="bg-gradient-luxury p-6 rounded-2xl text-white">
                   <div className="flex items-center space-x-3 mb-2">
-                    <Star className="w-6 h-6 text-luxury" />
-                    <span className="font-semibold">5-Star Facility</span>
+                    <Star className="w-6 h-6 text-luxury-foreground" />
+                    <span className="text-lg font-semibold text-luxury">5-Star Facility</span>
                   </div>
-                  <p className="text-sm opacity-90">
+                  <p className="text-sm opacity-90 text-luxury">
                     State-of-the-art equipment and luxury amenities
                   </p>
                 </div>
