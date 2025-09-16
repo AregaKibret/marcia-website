@@ -67,3 +67,4 @@ export function isHoneypotTriggered(formData: FormData, honeypotFieldName: strin
   return value.trim().length > 0;
 }
 
+
