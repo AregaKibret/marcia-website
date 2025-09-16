@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -7,10 +7,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Calendar, Clock, Phone, Mail } from 'lucide-react';
+import { checkAndIncrementRateLimit, isHoneypotTriggered, isSubmissionTooFast } from '@/lib/antiBot';
 
 const ContactNew = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const formStartRef = useRef<number>(Date.now());
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,6 +21,42 @@ const ContactNew = () => {
     const formData = new FormData(e.currentTarget);
     const email = formData.get('email') as string;
     const phone = formData.get('phone') as string;
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+    // Anti-bot checks
+    if (isHoneypotTriggered(formData)) {
+      toast({
+        title: "Submission blocked",
+        description: "Unexpected field content detected.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
+    const MIN_FILL_MS = 1500;
+    if (isSubmissionTooFast(formStartRef.current, MIN_FILL_MS)) {
+      toast({
+        title: "Too fast",
+        description: "Please take a moment to complete the form.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
+    const rate = checkAndIncrementRateLimit('contact-new-form', 3, 5 * 60 * 1000);
+    if (!rate.allowed) {
+      const seconds = Math.max(1, Math.ceil((rate.resetAtMs - Date.now()) / 1000));
+      toast({
+        title: "Rate limit reached",
+        description: `Please try again in ${seconds} seconds.`,
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+    // accessKey already defined above
 
     // Validate that at least one contact method is provided
     if (!email && !phone) {
@@ -31,11 +69,22 @@ const ContactNew = () => {
       return;
     }
 
+    // Validate access key is configured
+    if (!accessKey) {
+      toast({
+        title: "Configuration Error",
+        description: "Missing Web3Forms access key. Please set VITE_WEB3FORMS_ACCESS_KEY.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
     // Add these to your formData before sending
     formData.append('from_name', 'Marcia Surgical Center Website');
     formData.append('subject', 'New Contact Message'); 
     formData.append('replyto', email || phone); 
-    formData.append('access_key', '1d7193c6-2da6-454b-a94c-c01f0fe83b1d'); // Replace with your actual key
+    formData.append('access_key', accessKey);
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {

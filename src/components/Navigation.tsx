@@ -84,8 +84,8 @@ const Navigation = () => {
       <nav className="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50">
         <div className="container">
           <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <div className="flex-shrink-0">
+            {/* Logo and Brand Name */}
+            <div className="flex-shrink-0 flex items-center space-x-3">
               <button 
                 onClick={() => handleNavigation('/')}
                 className="focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md transition-all duration-200 hover:opacity-80"
@@ -96,6 +96,14 @@ const Navigation = () => {
                   className="h-12 sm:h-14 md:h-16 w-auto object-contain"
                 />
               </button>
+              <div className="hidden sm:block">
+                <h1 className="text-lg sm:text-xl font-heading font-bold text-primary leading-tight">
+                  MARCIA
+                  <span className="block text-xs sm:text-sm font-normal text-muted-foreground tracking-widest">
+                    SURGICAL CENTER
+                  </span>
+                </h1>
+              </div>
             </div>
 
             {/* Desktop Navigation */}

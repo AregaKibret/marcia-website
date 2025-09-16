@@ -17,7 +17,7 @@ const HeroSection = () => {
       <div className="relative z-10 container">
         <div className="max-w-4xl mx-auto text-center text-white">
           {/* Main Headline */}
-          <h1 className="text-5xl lg:text-7xl font-heading font-bold mb-6 leading-tight">
+          <h1 className="text-5xl lg:text-5xl font-heading font-bold mb-6 leading-tight">
             A legacy of innovation.
             <br />
             A reputation for excellence.
