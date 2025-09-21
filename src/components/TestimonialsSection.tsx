@@ -68,7 +68,7 @@ const TestimonialsSection = () => {
   ];
 
   return (
-    <section id="testimonials" className="section-padding bg-accent/5">
+    <section id="testimonials" className="section-padding bg-gradient-to-b from-primary-50 to-white">
       <div className="container">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -87,23 +87,33 @@ const TestimonialsSection = () => {
           {testimonials.map((testimonial, index) => (
             <Card 
               key={index} 
-              className="card-luxury p-8 hover-lift cursor-pointer group"
+              className="card-luxury p-8 hover-lift cursor-pointer group transition-all duration-300 hover:shadow-xl hover:border-primary/40"
               onClick={() => window.open(testimonial.reviewUrl, '_blank')}
             >
               {/* Quote Icon */}
               <div className="flex items-start justify-between mb-4">
-                <Quote className="w-8 h-8 text-primary/30" />
+                <Quote className="w-8 h-8 text-primary/40" />
                 <div className="flex space-x-1">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-luxury text-luxury" />
+                    <Star key={i} className="w-4 h-4 fill-primary text-primary" />
                   ))}
                 </div>
+              </div>
+
+              {/* Review Source */}
+              <div className="mb-3">
+                <span className="text-[10px] sm:text-xs bg-primary/10 text-primary px-2 py-1 rounded-full border border-primary/20">
+                  {testimonial.reviewSource}
+                </span>
               </div>
 
               {/* Testimonial Text */}
               <p className="text-muted-foreground leading-relaxed mb-6 italic">
                 "{testimonial.text}"
               </p>
+
+              {/* Divider */}
+              <div className="h-px bg-accent/30 mb-6" />
 
               {/* Patient Info */}
               <div className="flex items-center space-x-4">
@@ -143,7 +153,7 @@ const TestimonialsSection = () => {
             variant="outline" 
             size="lg"
             onClick={() => window.location.href = '/testimonials'}
-            className="group"
+            className="group border-primary/30 hover:border-primary/50"
           >
             View All Testimonials
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -151,7 +161,7 @@ const TestimonialsSection = () => {
         </div>
 
         {/* Trust Indicators */}
-        <div className="bg-white rounded-2xl p-8 shadow-lg">
+        <div className="bg-white rounded-2xl p-8 shadow-lg border border-accent/30">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
               <div className="text-4xl font-bold text-primary mb-2">50+</div>

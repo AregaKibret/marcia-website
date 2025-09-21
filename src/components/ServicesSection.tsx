@@ -53,10 +53,15 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section id="services" className="section-padding bg-accent/5">
+    <section id="services" className="section-padding bg-primary-50">
       <div className="container">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-block mb-4">
+            <span className="px-4 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20">
+              Our Services
+            </span>
+          </div>
           <h2 className="text-4xl lg:text-5xl font-heading font-bold mb-6">
             Comprehensive{' '}
             <span className="text-gradient">Surgical Services</span>
@@ -89,7 +94,7 @@ const ServicesSection = () => {
                 </div>
 
                 {/* Service Title */}
-                <h3 className="text-xl font-heading font-semibold mb-4 group-hover:text-primary transition-colors">
+                <h3 className="text-2xl font-heading font-semibold mb-4 group-hover:text-primary transition-colors">
                   {service.title}
                 </h3>
 
@@ -125,11 +130,11 @@ const ServicesSection = () => {
 
         {/* CTA Section */}
         <div className="text-center">
-          <div className="bg-gradient-luxury p-8 rounded-2xl text-primary">
-            <h3 className="text-2xl font-heading font-semibold mb-4">
+          <div className="bg-gradient-luxury p-8 rounded-2xl text-white">
+            <h3 className="text-2xl font-heading font-semibold mb-4 text-primary">
               Not sure which service is right for you?
             </h3>
-            <p className="text-lg mb-6 opacity-90">
+            <p className="text-lg mb-6 opacity-90 text-gray-500">
               Schedule a consultation with our specialists to discuss your goals and options.
             </p>
             <Button 

@@ -18,36 +18,61 @@ import blepharoplastyAfter from '@/assets/gallery/bleph-after.jpg';
 import clubfootBefore from '@/assets/gallery/clubfoot-before.jpg';
 import clubfootAfter from '@/assets/gallery/clubfoot-after.jpg';
 
+// Additional gallery images
+import hair1Before from '@/assets/gallery/hair1-before.jpg';
+import hair1After from '@/assets/gallery/hair1-after.jpg';
+import hair2Before from '@/assets/gallery/hair2-before.jpg';
+import hair2After from '@/assets/gallery/hair2-after.jpg';
+import hair3Before from '@/assets/gallery/hair3-before.jpg';
+import hair3After from '@/assets/gallery/hair3-after.jpg';
+import eyeBlephBefore from '@/assets/gallery/eye-bleph-before.jpg';
+import eyeBlephAfter from '@/assets/gallery/eye-bleph-after.jpg';
+import eyeBleph2Before from '@/assets/gallery/eye-bleph2-before.jpg';
+import eyeBleph2After from '@/assets/gallery/eye-bleph2-after.jpg';
+import asianEyeLidBefore from '@/assets/gallery/asian-eye-lid-before.jpg';
+import asianEyeLidAfter from '@/assets/gallery/asian-eye-lid-after.jpg';
+import abdomenBefore from '@/assets/gallery/abdomen-before.jpg';
+import abdomenAfter from '@/assets/gallery/abdomen-after.jpg';
+import abdomenModerateBefore from '@/assets/gallery/abdomen-moderate-before.jpg';
+import abdomenModerateAfter from '@/assets/gallery/abdomen-moderate-after.jpg';
+import abdomenPlastyBefore from '@/assets/gallery/abdomen-plasty-before.jpg';
+import abdomenPlastyAfter from '@/assets/gallery/abdomen-plasty-after.jpg';
+import accident1Before from '@/assets/gallery/accident1-before.jpg';
+import accident1After from '@/assets/gallery/accident1-after.jpg';
+import accident2Before from '@/assets/gallery/accident2-before.jpg';
+import accident2After from '@/assets/gallery/accident2-after.jpg';
+
 const Gallery = () => {
   const galleryCategories = [
     {
       id: "all",
       name: "All Procedures",
-      count: 6
+      count: 18
     },
     {
       id: "facial",
       name: "Facial Procedures",
-      count: 2
+      count: 5
     },
     {
       id: "body",
       name: "Body Contouring",
-      count: 1
+      count: 4
     },
     {
       id: "hair",
       name: "Hair Transplant",
-      count: 1
+      count: 4
     },
     {
       id: "reconstructive",
       name: "Reconstructive",
-      count: 2
+      count: 5
     }
   ];
 
   const galleryItems = [
+    // Facial Procedures
     {
       id: "facial-1",
       category: "facial",
@@ -65,6 +90,32 @@ const Gallery = () => {
       description: "Enhanced eye appearance with minimal scarring and natural results."
     },
     {
+      id: "facial-3",
+      category: "facial",
+      title: "Advanced Eye Blepharoplasty",
+      before: eyeBlephBefore,
+      after: eyeBlephAfter,
+      description: "Comprehensive eyelid surgery for improved vision and aesthetic enhancement."
+    },
+    {
+      id: "facial-4",
+      category: "facial",
+      title: "Upper Blepharoplasty",
+      before: eyeBleph2Before,
+      after: eyeBleph2After,
+      description: "Precise upper eyelid correction for a more youthful and alert appearance."
+    },
+    {
+      id: "facial-5",
+      category: "facial",
+      title: "Asian Eyelid Surgery",
+      before: asianEyeLidBefore,
+      after: asianEyeLidAfter,
+      description: "Specialized double eyelid creation for enhanced eye definition and symmetry."
+    },
+    
+    // Body Contouring
+    {
       id: "body-1",
       category: "body",
       title: "Tummy Tuck Results",
@@ -73,6 +124,32 @@ const Gallery = () => {
       description: "Dramatic abdominal contouring and core strengthening for a flatter, more toned appearance."
     },
     {
+      id: "body-2",
+      category: "body",
+      title: "Abdominal Contouring",
+      before: abdomenBefore,
+      after: abdomenAfter,
+      description: "Targeted abdominal sculpting for improved body proportions and confidence."
+    },
+    {
+      id: "body-3",
+      category: "body",
+      title: "Moderate Abdominal Surgery",
+      before: abdomenModerateBefore,
+      after: abdomenModerateAfter,
+      description: "Conservative abdominal enhancement with natural-looking results."
+    },
+    {
+      id: "body-4",
+      category: "body",
+      title: "Advanced Abdominoplasty",
+      before: abdomenPlastyBefore,
+      after: abdomenPlastyAfter,
+      description: "Comprehensive abdominal reconstruction with muscle repair and skin tightening."
+    },
+    
+    // Hair Transplant
+    {
       id: "hair-1",
       category: "hair",
       title: "Hair Restoration Success",
@@ -80,6 +157,32 @@ const Gallery = () => {
       after: hairAfter,
       description: "Natural hairline restoration using advanced FUE technique for permanent results."
     },
+    {
+      id: "hair-2",
+      category: "hair",
+      title: "FUE Hair Transplant",
+      before: hair1Before,
+      after: hair1After,
+      description: "Follicular Unit Extraction for natural hairline restoration and density improvement."
+    },
+    {
+      id: "hair-3",
+      category: "hair",
+      title: "Advanced Hair Restoration",
+      before: hair2Before,
+      after: hair2After,
+      description: "Comprehensive hair transplant with precision placement for optimal coverage."
+    },
+    {
+      id: "hair-4",
+      category: "hair",
+      title: "Premium Hair Transplant",
+      before: hair3Before,
+      after: hair3After,
+      description: "High-density hair transplant for dramatic improvement in hair coverage and thickness."
+    },
+    
+    // Reconstructive Surgery
     {
       id: "reconstructive-1",
       category: "reconstructive",
@@ -95,6 +198,30 @@ const Gallery = () => {
       before: clubfootBefore,
       after: clubfootAfter,
       description: "Life-changing clubfoot reconstruction for children, restoring normal foot function."
+    },
+    {
+      id: "reconstructive-3",
+      category: "reconstructive",
+      title: "Trauma Reconstruction",
+      before: accident1Before,
+      after: accident1After,
+      description: "Complex trauma reconstruction restoring function and appearance after injury."
+    },
+    {
+      id: "reconstructive-4",
+      category: "reconstructive",
+      title: "Advanced Trauma Surgery",
+      before: accident2Before,
+      after: accident2After,
+      description: "Specialized reconstructive surgery for severe trauma with excellent functional outcomes."
+    },
+    {
+      id: "reconstructive-5",
+      category: "reconstructive",
+      title: "Complex Reconstruction",
+      before: accident2Before,
+      after: accident2After,
+      description: "Multi-stage reconstructive procedure for complex injuries with remarkable recovery."
     }
   ];
 
@@ -177,7 +304,7 @@ const Gallery = () => {
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <h3 className="font-semibold">{item.title}</h3>
+                        <h4 className="font-semibold">{item.title}</h4>
                         <p className="text-sm text-muted-foreground">{item.description}</p>
                       </div>
                     </div>

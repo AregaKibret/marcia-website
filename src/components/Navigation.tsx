@@ -65,6 +65,12 @@ const Navigation = () => {
       <div className="bg-primary text-primary-foreground py-2 px-4 text-sm hidden lg:block">
         <div className="container flex justify-between items-center">
           <div className="flex items-center space-x-6">
+          <button 
+                onClick={() => handleNavigation('/')}
+                className="focus:outline-none focus:ring-primary focus:ring-offset-2 transition-all duration-200 hover:opacity-60">
+          <div className="flex items-center space-x-2">
+              <span>MARCIA SURGICAL CENTER</span>
+            </div></button>
             <div className="flex items-center space-x-2">
               <Phone className="w-4 h-4" />
               <span>+251115579490</span>
@@ -96,14 +102,6 @@ const Navigation = () => {
                   className="h-12 sm:h-14 md:h-16 w-auto object-contain"
                 />
               </button>
-              <div className="hidden sm:block">
-                <h1 className="text-lg sm:text-xl font-heading font-bold text-primary leading-tight">
-                  MARCIA
-                  <span className="block text-xs sm:text-sm font-normal text-muted-foreground tracking-widest">
-                    SURGICAL CENTER
-                  </span>
-                </h1>
-              </div>
             </div>
 
             {/* Desktop Navigation */}
