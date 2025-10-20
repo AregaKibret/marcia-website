@@ -40,28 +40,28 @@ const TeamProfile = () => {
       consultationFee: 'Contact for pricing',
       availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
     },
-    {
-      id: 'dr-girma-makonnen',
-      name: 'Dr. Girma Makonnen',
-      title: 'Neurosurgeon',
-      specialties: ['Neurosurgeon', 'Neurointervention', 'Neurooncology', 'Neurophysiology'],
-      education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
-      experience: '15+ years',
-      location: 'Board Certified - Ethiopia',
-      image: girma,
-      quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
-      credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery'],
-      bio: 'Dr. Girma Makonnen is a distinguished neurosurgeon with extensive training from Johns Hopkins. He specializes in complex brain and spine surgeries, bringing cutting-edge neurosurgical techniques to Ethiopia.',
-      achievements: [
-        'Performed over 2,000 neurosurgical procedures',
-        'Pioneered minimally invasive spine surgery in Ethiopia',
-        'Published 15+ research papers',
-        'Member of the World Federation of Neurosurgical Societies'
-      ],
-      languages: ['English', 'Amharic'],
-      consultationFee: 'Contact for pricing',
-      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
-    },
+    // {
+    //   id: 'dr-girma-makonnen',
+    //   name: 'Dr. Girma Makonnen',
+    //   title: 'Neurosurgeon',
+    //   specialties: ['Neurosurgeon', 'Neurointervention', 'Neurooncology', 'Neurophysiology'],
+    //   education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
+    //   experience: '15+ years',
+    //   location: 'Board Certified - Ethiopia',
+    //   image: girma,
+    //   quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
+    //   credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery'],
+    //   bio: 'Dr. Girma Makonnen is a distinguished neurosurgeon with extensive training from Johns Hopkins. He specializes in complex brain and spine surgeries, bringing cutting-edge neurosurgical techniques to Ethiopia.',
+    //   achievements: [
+    //     'Performed over 2,000 neurosurgical procedures',
+    //     'Pioneered minimally invasive spine surgery in Ethiopia',
+    //     'Published 15+ research papers',
+    //     'Member of the World Federation of Neurosurgical Societies'
+    //   ],
+    //   languages: ['English', 'Amharic'],
+    //   consultationFee: 'Contact for pricing',
+    //   availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    // },
     {
       id: 'dr-birhanu-ayana',
       name: 'Dr. Birhanu ayana',

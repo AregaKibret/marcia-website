@@ -23,17 +23,17 @@ const TeamSection = () => {
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
-    {
-      name: 'Dr. Girma Makonnen',
-      title: 'Neurosurgeon',
-      specialties: ['Neurosurgeon', 'Neurointervention', 'Neurooncology', 'Neurophysiology'],
-      education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
-      experience: '15+ years',
-      location: 'Board Certified - Ethiopia',
-      image: girma,
-      quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
-      credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
-    },
+    // {
+    //   name: 'Dr. Girma Makonnen',
+    //   title: 'Neurosurgeon',
+    //   specialties: ['Neurosurgeon', 'Neurointervention', 'Neurooncology', 'Neurophysiology'],
+    //   education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
+    //   experience: '15+ years',
+    //   location: 'Board Certified - Ethiopia',
+    //   image: girma,
+    //   quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
+    //   credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
+    // },
     {
       name: 'Dr. Birhanu ayana',
       title: 'ortopedic surgeon',
