@@ -23,17 +23,17 @@ const TeamSection = () => {
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
-    // {
-    //   name: 'Dr. Girma Makonnen',
-    //   title: 'Neurosurgeon',
-    //   specialties: ['Neurosurgeon', 'Neurointervention', 'Neurooncology', 'Neurophysiology'],
-    //   education: 'MD - Addis Ababa University, Fellowship - Johns Hopkins',
-    //   experience: '15+ years',
-    //   location: 'Board Certified - Ethiopia',
-    //   image: girma,
-    //   quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
-    //   credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
-    // },
+    {
+      name: 'Dr. Girma Makonnen',
+      title: 'Neurosurgeon',
+      specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
+      education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
+      experience: '20+ years',
+      location: 'Board Certified - USA & Ethiopia',
+      image: girma,
+      quote: 'Precision in neurosurgery saves lives and restores hope. I am committed to bringing world-class neurosurgical care to Ethiopia.',
+      credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery']
+    },
     {
       name: 'Dr. Birhanu ayana',
       title: 'ortopedic surgeon',
@@ -57,16 +57,15 @@ const TeamSection = () => {
       credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
     },
     {
-      name: 'Dr Hiwot Zelalem',
-      title: 'Physiotherapist',
-      specialties: ['Joint Replacement', 'Sports Medicine', 'Arthroscope', 'Arthroplasty'],
-      education: 'MD - University of Toronto, Fellowship - Hospital for Special Surgery',
+      name: 'Dr. Hiwot Zelalem',
+      title: 'Doctor of Physical Therapy',
+      specialties: ['Physical Therapy', 'Sports Medicine', 'Post-Surgical Rehabilitation', 'Athletic Performance'],
+      education: 'Doctor of Physical Therapy - Tikur Anbessa Specialized Hospital',
       experience: '10+ years',
-      location: 'Board Certified - Canada & Ethiopia',
+      location: 'Board Certified - Ethiopia',
       image: drhiwot,
-      quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
-      credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
-
+      quote: 'Movement is medicine. I help athletes and patients achieve their peak performance and optimal recovery.',
+      credentials: ['Ethiopian Olympic Committee', 'World Taekwondo Federation', 'Ethiopian Physical Therapy Association']
     }
   ];
 
