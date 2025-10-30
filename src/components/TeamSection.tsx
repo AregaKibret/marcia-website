@@ -5,7 +5,7 @@ import doctorPortrait from '@/assets/doctor-portrait.jpg';
 import drted from '@/assets/team/ted.jpg';
 import drbirhanu from '@/assets/team/birhanu.png';
 import drmelesse from '@/assets/team/melesse.jpg';
-import girma from '@/assets/team/girma.jpg';
+// import girma from '@/assets/team/girma.jpg';
 import drhiwot from '@/assets/team/dr-hiwot.jpg';
 
 import { title } from 'process';
@@ -23,17 +23,17 @@ const TeamSection = () => {
       quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
     },
-    {
-      name: 'Dr. Girma Makonnen',
-      title: 'Neurosurgeon',
-      specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
-      education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
-      experience: '20+ years',
-      location: 'Board Certified - USA & Ethiopia',
-      image: girma,
-      quote: 'Precision in neurosurgery saves lives and restores hope. I am committed to bringing world-class neurosurgical care to Ethiopia.',
-      credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery']
-    },
+    // {
+    //   name: 'Dr. Girma Makonnen',
+    //   title: 'Neurosurgeon',
+    //   specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
+    //   education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
+    //   experience: '20+ years',
+    //   location: 'Board Certified - USA & Ethiopia',
+    //   image: girma,
+    //   quote: 'Precision in neurosurgery saves lives and restores hope. I am committed to bringing world-class neurosurgical care to Ethiopia.',
+    //   credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery']
+    // },
     {
       name: 'Dr. Birhanu ayana',
       title: 'ortopedic surgeon',

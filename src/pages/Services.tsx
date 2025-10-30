@@ -90,7 +90,7 @@ const Services = () => {
       id: "neurosurgery",
       title: "Neurosurgery",
       description: "Expert neurological surgical care for complex brain and spine conditions.",
-      detailedDescription: "Our neurosurgery department provides advanced surgical treatment for complex brain, spine, and nervous system conditions. Led by internationally trained neurosurgeons, we offer cutting-edge procedures using the latest technology including robotic assistance and minimally invasive techniques.",
+      detailedDescription: "Our neurosurgery department provides advanced surgical treatment for complex brain, spine, and nervous system conditions. Led by internationally trained neurosurgeons, we offer cutting-edge procedures using the latest technology including minimally invasive techniques.",
       procedures: [
         "Brain Tumor Surgery",
         "Spine Surgery",
@@ -105,9 +105,7 @@ const Services = () => {
         "Advanced imaging technology",
         "Minimally invasive techniques",
         "Multidisciplinary team",
-        "24/7 emergency care",
-        "Robotic-assisted surgery",
-        "Intraoperative monitoring"
+        "24/7 emergency care"
       ],
       benefits: [
         "Precise surgical planning with 3D imaging",
@@ -134,7 +132,6 @@ const Services = () => {
         "Pediatric Orthopedics"
       ],
       features: [
-        "Robotic-assisted surgery",
         "Rapid recovery protocols",
         "Physical therapy integration",
         "Sports medicine expertise",

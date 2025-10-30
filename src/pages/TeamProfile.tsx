@@ -10,7 +10,7 @@ import { useParams } from 'react-router-dom';
 import drted from '@/assets/team/ted.jpg';
 import drbirhanu from '@/assets/team/birhanu.png';
 import drmelesse from '@/assets/team/melesse.jpg';
-import girma from '@/assets/team/girma.jpg';
+// import girma from '@/assets/team/girma.jpg';
 import drhiwot from '@/assets/team/dr-hiwot.jpg';
 
 const TeamProfile = () => {
@@ -40,28 +40,28 @@ const TeamProfile = () => {
       consultationFee: 'Contact for pricing',
       availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
     },
-    {
-      id: 'dr-girma-makonnen',
-      name: 'Dr. Girma Makonnen',
-      title: 'Neurosurgeon',
-      specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
-      education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
-      experience: '20+ years',
-      location: 'Board Certified - USA & Ethiopia',
-      image: girma,
-      quote: 'Precision in neurosurgery saves lives and restores hope. I am committed to bringing world-class neurosurgical care to Ethiopia.',
-      credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery'],
-      bio: 'Dr. Girma Makonnen is a highly experienced neurosurgeon with over 20 years of practice. After completing his medical degree at Mount Sinai and residency at Ohio State, he served at prestigious hospitals in Virginia and North Dakota before returning to Ethiopia in 2018 to serve at Marcia Surgical Center.',
-      achievements: [
-        'Trained at world-renowned Mount Sinai and Ohio State Medical Center',
-        'Served as staff neurosurgeon at Lynchburg General Hospital and Altru Hospital',
-        'Returned to Ethiopia in 2018 to improve neurosurgical care',
-        'Over 20 years of neurosurgical experience in the US and Ethiopia'
-      ],
-      languages: ['English', 'Amharic'],
-      consultationFee: 'Contact for pricing',
-      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
-    },
+    // {
+    //   id: 'dr-girma-makonnen',
+    //   name: 'Dr. Girma Makonnen',
+    //   title: 'Neurosurgeon',
+    //   specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
+    //   education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
+    //   experience: '20+ years',
+    //   location: 'Board Certified - USA & Ethiopia',
+    //   image: girma,
+    //   quote: 'Precision in neurosurgery saves lives and restores hope. I am committed to bringing world-class neurosurgical care to Ethiopia.',
+    //   credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery'],
+    //   bio: 'Dr. Girma Makonnen is a highly experienced neurosurgeon with over 20 years of practice. After completing his medical degree at Mount Sinai and residency at Ohio State, he served at prestigious hospitals in Virginia and North Dakota before returning to Ethiopia in 2018 to serve at Marcia Surgical Center.',
+    //   achievements: [
+    //     'Trained at world-renowned Mount Sinai and Ohio State Medical Center',
+    //     'Served as staff neurosurgeon at Lynchburg General Hospital and Altru Hospital',
+    //     'Returned to Ethiopia in 2018 to improve neurosurgical care',
+    //     'Over 20 years of neurosurgical experience in the US and Ethiopia'
+    //   ],
+    //   languages: ['English', 'Amharic'],
+    //   consultationFee: 'Contact for pricing',
+    //   availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    // },
     {
       id: 'dr-birhanu-ayana',
       name: 'Dr. Birhanu ayana',
