@@ -58,13 +58,11 @@ const Services = () => {
       id: "hair-transplantation",
       title: "Hair Transplantation",
       description: "Advanced hair restoration techniques for natural-looking results and renewed confidence.",
-      detailedDescription: "Hair loss can significantly impact self-esteem and confidence. Our hair transplantation specialists use state-of-the-art FUE and FUT techniques to restore your natural hairline and density. With over 15 years of experience, we've helped thousands of patients regain their confidence through natural-looking hair restoration.",
+      detailedDescription: "Hair loss can significantly impact self-esteem and confidence. Our hair transplantation specialists use state-of-the-art FUE techniques to restore your natural hairline and density. With over 7 years of experience, we've helped thousands of patients regain their confidence through natural-looking hair restoration.",
       procedures: [
         "FUE (Follicular Unit Extraction)",
-        "FUT (Follicular Unit Transplantation)",
         "Beard & Eyebrow Transplants",
         "PRP Hair Therapy",
-        "Scalp Micropigmentation",
         "Hairline Design & Restoration",
         "Crown Area Restoration",
         "Temple Point Restoration"
@@ -103,12 +101,9 @@ const Services = () => {
       ],
       features: [
         "Advanced imaging technology",
-        "Minimally invasive techniques",
         "Multidisciplinary team",
-        "24/7 emergency care"
       ],
       benefits: [
-        "Precise surgical planning with 3D imaging",
         "Reduced recovery time with minimally invasive techniques",
         "Comprehensive multidisciplinary care",
         "Advanced pain management protocols",

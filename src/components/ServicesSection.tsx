@@ -16,8 +16,8 @@ const ServicesSection = () => {
       id: 'hair-transplantation',
       icon: Heart,
       title: 'Hair Transplantation',
-      description: 'Natural-looking hair restoration using the latest FUE and FUT techniques.',
-      procedures: ['FUE Hair Transplant', 'FUT Hair Transplant', 'Beard Transplant', 'Eyebrow Restoration'],
+      description: 'Natural-looking hair restoration using the latest FUE techniques.',
+      procedures: ['FUE Hair Transplant', 'Beard Transplant', 'Eyebrow Restoration'],
       color: 'from-luxury to-primary'
     },
     {

@@ -66,7 +66,7 @@ const TeamProfile = () => {
       id: 'dr-birhanu-ayana',
       name: 'Dr. Birhanu ayana',
       title: 'Orthopedic Surgeon',
-      specialties: ['Pediatric Orthopedic Surgery', 'Spine Surgery', 'Minimally Invasive Procedures', 'Trauma'],
+      specialties: ['Pediatric Orthopedic Surgery', 'Trauma'],
       education: 'Christian Medical College',
       experience: '12+ years',
       location: 'Board Certified - India & Ethiopia',
