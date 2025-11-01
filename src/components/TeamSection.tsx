@@ -7,6 +7,7 @@ import drbirhanu from '@/assets/team/birhanu.png';
 import drmelesse from '@/assets/team/melesse.jpg';
 // import girma from '@/assets/team/girma.jpg';
 import drhiwot from '@/assets/team/dr-hiwot.jpg';
+import drabeje from '@/assets/team/dr-abeje.jpg';
 
 import { title } from 'process';
 
@@ -20,8 +21,17 @@ const TeamSection = () => {
       experience: '30+ years',
       location: 'Board Certified - Ethiopia',
       image: drted,
-      quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
+    },
+    {
+      name: 'Dr. Abeje Birhanu',
+      title: 'Plastic & Reconstructive Surgeon',
+      specialties: ['Plastic Surgery', 'Reconstructive Microsurgery', 'Hand Surgery', 'AV Fistula Surgery'],
+      education: 'MD - Hawassa University, Residency - Addis Ababa University, Fellowship - Asan Medical Center',
+      experience: '14+ years',
+      location: 'Board Certified - Ethiopia & South Korea',
+      image: drabeje,
+      credentials: ['Ethiopian Medical Association', 'Plastic & Reconstructive Surgery Society', 'Addis Ababa Kidney Failure Charity Organization']
     },
     // {
     //   name: 'Dr. Girma Makonnen',
@@ -42,7 +52,6 @@ const TeamSection = () => {
       experience: '12+ years',
       location: 'Board Certified - India & Ethiopia',
       image: drbirhanu,
-      quote: 'Precision and compassion guide every procedure. I believe in treating not just the condition, but the whole person.',
       credentials: ['Royal College of Surgeons', 'Ethiopian Orthopedic Surgeons Society']
     },
     {
@@ -53,7 +62,6 @@ const TeamSection = () => {
       experience: '10+ years',
       location: 'Board Certified - Canada & Ethiopia',
       image: drmelesse,
-      quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
       credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
     },
     {
@@ -64,7 +72,6 @@ const TeamSection = () => {
       experience: '10+ years',
       location: 'Board Certified - Ethiopia',
       image: drhiwot,
-      quote: 'Movement is medicine. I help athletes and patients achieve their peak performance and optimal recovery.',
       credentials: ['Ethiopian Olympic Committee', 'World Taekwondo Federation', 'Ethiopian Physical Therapy Association']
     }
   ];
@@ -108,11 +115,6 @@ const TeamSection = () => {
 
               {/* Doctor Info */}
               <div className="p-6 space-y-4">
-                {/* Quote */}
-                <p className="text-muted-foreground italic leading-relaxed text-sm">
-                  "{member.quote}"
-                </p>
-
                 {/* Specialties */}
                 <div>
                   <h4 className="font-semibold text-sm mb-2 text-primary">Specialties</h4>

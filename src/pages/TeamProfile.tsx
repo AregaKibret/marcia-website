@@ -12,6 +12,7 @@ import drbirhanu from '@/assets/team/birhanu.png';
 import drmelesse from '@/assets/team/melesse.jpg';
 // import girma from '@/assets/team/girma.jpg';
 import drhiwot from '@/assets/team/dr-hiwot.jpg';
+import drabeje from '@/assets/team/dr-abeje.jpg';
 
 const TeamProfile = () => {
   const { id } = useParams();
@@ -27,7 +28,6 @@ const TeamProfile = () => {
       experience: '30+ years',
       location: 'Board Certified - Ethiopia',
       image: drted,
-      quote: 'Every patient deserves to feel confident and beautiful. My goal is to enhance your natural features while maintaining your unique identity.',
       credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery'],
       bio: 'Dr. Tewodros Messele is a highly experienced plastic and reconstructive surgeon with over 30 years of expertise in the field. He specializes in reconstructive microsurgery, vascular surgery, and hand surgery, bringing world-class techniques to Ethiopia.',
       achievements: [
@@ -35,6 +35,29 @@ const TeamProfile = () => {
         'Published 25+ research papers in international journals',
         'Trained 50+ surgeons in advanced techniques',
         'Recipient of the Excellence in Surgery Award 2023'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
+    {
+      id: 'dr-abeje-birhanu',
+      name: 'Dr. Abeje Birhanu',
+      title: 'Plastic & Reconstructive Surgeon',
+      specialties: ['Plastic Surgery', 'Reconstructive Microsurgery', 'Hand Surgery', 'AV Fistula Surgery'],
+      education: 'MD - Hawassa University, Residency - Addis Ababa University, Fellowship - Asan Medical Center',
+      experience: '14+ years',
+      location: 'Board Certified - Ethiopia & South Korea',
+      image: drabeje,
+      credentials: ['Ethiopian Medical Association', 'Plastic & Reconstructive Surgery Society', 'Addis Ababa Kidney Failure Charity Organization'],
+      bio: 'Dr. Abeje Birhanu is a highly skilled plastic and reconstructive surgeon with extensive training from Ethiopia and South Korea. After graduating from Hawassa University in 2009, he completed residency in Plastic and Reconstructive Surgery at Addis Ababa University in 2016, and fellowship training in Reconstructive Microsurgery at Asan Medical Center in Seoul, South Korea in 2023. He brings exceptional expertise in reconstructive microsurgery, hand surgery, and AV fistula procedures.',
+      achievements: [
+        'Graduated from Hawassa University with CGPA 3.01 in 2009',
+        'Completed residency in Plastic and Reconstructive Surgery at Addis Ababa University (2016)',
+        'Completed fellowship in Reconstructive Microsurgery at Asan Medical Center, Seoul (2023)',
+        'Served as Chief Resident at Addis Ababa University Plastic Surgery Department',
+        'Worked as team leader in surgical outpatient department at Hawassa University',
+        'Performed over 150 AV fistula surgeries at Addis Ababa Kidney Failure Charity Organization'
       ],
       languages: ['English', 'Amharic'],
       consultationFee: 'Contact for pricing',
@@ -71,7 +94,6 @@ const TeamProfile = () => {
       experience: '12+ years',
       location: 'Board Certified - India & Ethiopia',
       image: drbirhanu,
-      quote: 'Precision and compassion guide every procedure. I believe in treating not just the condition, but the whole person.',
       credentials: ['Royal College of Surgeons', 'Ethiopian Orthopedic Surgeons Society'],
       bio: 'Dr. Birhanu Ayana is a skilled orthopedic surgeon with dual certification from India and Ethiopia. He specializes in pediatric orthopedic surgery and spine procedures, bringing compassionate care to patients of all ages.',
       achievements: [
@@ -93,7 +115,6 @@ const TeamProfile = () => {
       experience: '10+ years',
       location: 'Board Certified - Canada & Ethiopia',
       image: drmelesse,
-      quote: 'Restoring mobility means restoring quality of life. I am committed to getting my patients back to what they love.',
       credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons'],
       bio: 'Dr. Melesse Gardie is a Canadian-trained orthopedic surgeon specializing in joint replacement and sports medicine. He brings international expertise in arthroscopic procedures and joint reconstruction.',
       achievements: [
@@ -115,7 +136,6 @@ const TeamProfile = () => {
       experience: '10+ years',
       location: 'Board Certified - Ethiopia',
       image: drhiwot,
-      quote: 'Movement is medicine. I help athletes and patients achieve their peak performance and optimal recovery.',
       credentials: ['Ethiopian Olympic Committee', 'World Taekwondo Federation', 'Ethiopian Physical Therapy Association'],
       bio: 'Dr. Hiwot Zelalem is a Doctor of Physical Therapy at Tikur Anbessa Specialized Hospital and serves as a sport physical therapist for the Ethiopian Olympic Committee and World Taekwondo Federation. She brings her expertise to Marcia Surgical Center, specializing in post-surgical rehabilitation and athletic performance.',
       achievements: [
@@ -189,7 +209,6 @@ const TeamProfile = () => {
                 <div>
                   <h1 className="text-4xl font-heading font-bold mb-2">{teamMember.name}</h1>
                   <p className="text-xl text-primary font-medium mb-4">{teamMember.title}</p>
-                  <p className="text-lg text-muted-foreground italic">"{teamMember.quote}"</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
