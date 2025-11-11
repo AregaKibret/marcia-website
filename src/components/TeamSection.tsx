@@ -1,13 +1,14 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Award, GraduationCap, MapPin } from 'lucide-react';
-import doctorPortrait from '@/assets/doctor-portrait.jpg';
-import drted from '@/assets/team/ted.jpg';
+import drted from '@/assets/team/dr_tewodros.jpeg';
+import drabeje from '@/assets/team/dr-abeje.jpg';
+import drseyoum from '@/assets/team/dr_seyoum_antonios.png';
+import girma from '@/assets/team/girma.jpg';
+import drsurafel from '@/assets/team/dr_surafel_mulatu.jpg';
 import drbirhanu from '@/assets/team/birhanu.png';
 import drmelesse from '@/assets/team/melesse.jpg';
-// import girma from '@/assets/team/girma.jpg';
-import drhiwot from '@/assets/team/dr-hiwot.jpg';
-import drabeje from '@/assets/team/dr-abeje.jpg';
+import drhiwot from '@/assets/team/dr_hiwot.png';
 
 import { title } from 'process';
 
@@ -33,20 +34,39 @@ const TeamSection = () => {
       image: drabeje,
       credentials: ['Ethiopian Medical Association', 'Plastic & Reconstructive Surgery Society', 'Addis Ababa Kidney Failure Charity Organization']
     },
-    // {
-    //   name: 'Dr. Girma Makonnen',
-    //   title: 'Neurosurgeon',
-    //   specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
-    //   education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
-    //   experience: '20+ years',
-    //   location: 'Board Certified - USA & Ethiopia',
-    //   image: girma,
-    //   quote: 'Precision in neurosurgery saves lives and restores hope. I am committed to bringing world-class neurosurgical care to Ethiopia.',
-    //   credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery']
-    // },
     {
-      name: 'Dr. Birhanu ayana',
-      title: 'ortopedic surgeon',
+      name: 'Dr. Girma Makonnen',
+      title: 'Neurosurgeon',
+      specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
+      education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
+      experience: '20+ years',
+      location: 'Board Certified - USA & Ethiopia',
+      image: girma,
+      credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery']
+    },
+    {
+      name: 'Dr. Seyoum Antonios',
+      title: 'General Surgeon & Medical Educator',
+      specialties: ['General Surgery', 'Surgical Training', 'Community Health Education'],
+      education: 'General Surgery Training - Ethiopia',
+      experience: 'Extensive experience in surgical care and professional training',
+      location: 'Marcia Surgical Center, Addis Ababa',
+      image: drseyoum,
+      credentials: ['Marcia Surgical Center', 'United for Life Ethiopia', 'Medical Education Programs']
+    },
+    {
+      name: 'Dr. Surafel Mulatu',
+      title: 'General & Colorectal Surgeon',
+      specialties: ['Colorectal Surgery', 'Laparoscopic Surgery', 'General Surgery', 'Minimally Invasive Procedures'],
+      education: 'General Surgery Residency - Yekatit 12 Hospital Medical College',
+      experience: '8+ years',
+      location: 'Marcia Surgical Center, Addis Ababa',
+      image: drsurafel,
+      credentials: ['Fellow of the American College of Surgeons (FACS)', 'Assistant Professor of Surgery, Yekatit 12 HMC']
+    },
+    {
+      name: 'Dr. Birhanu Ayana',
+      title: 'Orthopedic Surgeon',
       specialties: ['Pediatric Orthopedic Surgery', 'Spine Surgery', 'Minimally Invasive Procedures', 'Trauma'],
       education: 'Christian Medical College',
       experience: '12+ years',

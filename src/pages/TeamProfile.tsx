@@ -7,12 +7,14 @@ import { ArrowLeft, Award, GraduationCap, MapPin, ExternalLink, Phone, Mail } fr
 import { useParams } from 'react-router-dom';
 
 // Import team member images
-import drted from '@/assets/team/ted.jpg';
+import drted from '@/assets/team/dr_tewodros.jpeg';
+import drabeje from '@/assets/team/dr-abeje.jpg';
+import girma from '@/assets/team/girma.jpg';
+import drseyoum from '@/assets/team/dr_seyoum_antonios.png';
+import drsurafel from '@/assets/team/dr_surafel_mulatu.jpg';
 import drbirhanu from '@/assets/team/birhanu.png';
 import drmelesse from '@/assets/team/melesse.jpg';
-// import girma from '@/assets/team/girma.jpg';
-import drhiwot from '@/assets/team/dr-hiwot.jpg';
-import drabeje from '@/assets/team/dr-abeje.jpg';
+import drhiwot from '@/assets/team/dr_hiwot.png';
 
 const TeamProfile = () => {
   const { id } = useParams();
@@ -63,33 +65,76 @@ const TeamProfile = () => {
       consultationFee: 'Contact for pricing',
       availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
     },
-    // {
-    //   id: 'dr-girma-makonnen',
-    //   name: 'Dr. Girma Makonnen',
-    //   title: 'Neurosurgeon',
-    //   specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
-    //   education: 'MD - Icahn School of Medicine at Mount Sinai, Residency - Ohio State Medical Center',
-    //   experience: '20+ years',
-    //   location: 'Board Certified - USA & Ethiopia',
-    //   image: girma,
-    //   quote: 'Precision in neurosurgery saves lives and restores hope. I am committed to bringing world-class neurosurgical care to Ethiopia.',
-    //   credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery'],
-    //   bio: 'Dr. Girma Makonnen is a highly experienced neurosurgeon with over 20 years of practice. After completing his medical degree at Mount Sinai and residency at Ohio State, he served at prestigious hospitals in Virginia and North Dakota before returning to Ethiopia in 2018 to serve at Marcia Surgical Center.',
-    //   achievements: [
-    //     'Trained at world-renowned Mount Sinai and Ohio State Medical Center',
-    //     'Served as staff neurosurgeon at Lynchburg General Hospital and Altru Hospital',
-    //     'Returned to Ethiopia in 2018 to improve neurosurgical care',
-    //     'Over 20 years of neurosurgical experience in the US and Ethiopia'
-    //   ],
-    //   languages: ['English', 'Amharic'],
-    //   consultationFee: 'Contact for pricing',
-    //   availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
-    // },
+    {
+      id: 'dr-girma-makonnen',
+      name: 'Dr. Girma Makonnen',
+      title: 'Neurosurgeon',
+      specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
+      education: 'PharmD - University of Minnesota; MD - Icahn School of Medicine at Mount Sinai; Residency - Ohio State Medical Center',
+      experience: '20+ years',
+      location: 'Marcia Surgical Center, Addis Ababa',
+      image: girma,
+      credentials: ['American Board of Neurological Surgery', 'Mount Sinai School of Medicine Alumni', 'Ohio State Medical Center Residency'],
+      bio: 'Dr. Girma Makonnen is an accomplished neurosurgeon who combines international training with a deep commitment to advancing neurosurgical care in Ethiopia. After graduating from St. Joseph High School in Addis Ababa, he earned a PharmD from the University of Minnesota, completed medical school at the Icahn School of Medicine at Mount Sinai, and finalized his neurosurgery residency at Ohio State Medical Center. He practiced in Virginia and North Dakota before returning home in 2018 to serve at Marcia Surgical Center.',
+      achievements: [
+        'St. Joseph High School graduate, Addis Ababa (1992)',
+        'Earned PharmD from the University of Minnesota School of Pharmacy (2001)',
+        'Completed medical degree at the Icahn School of Medicine at Mount Sinai',
+        'Completed neurosurgical residency at Ohio State Medical Center',
+        'Served as staff neurosurgeon at Lynchburg General Hospital and Altru Hospital',
+        'Returned to Ethiopia in 2018 to build neurosurgical capacity at Marcia Surgical Center'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
+    {
+      id: 'dr-seyoum-antonios',
+      name: 'Dr. Seyoum Antonios',
+      title: 'General Surgeon & Medical Educator',
+      specialties: ['General Surgery', 'Surgical Training', 'Community Health Education', 'Sexual Health Advocacy'],
+      education: 'General Surgery Training - Ethiopia',
+      experience: 'Extensive experience in surgical care and medical education',
+      location: 'Marcia Surgical Center, Addis Ababa',
+      image: drseyoum,
+      credentials: ['Marcia Surgical Center', 'United for Life Ethiopia', 'Medical Education Programs'],
+      bio: 'Dr. Seyoum Antonios is a general surgeon at Marcia Surgical Center and a dedicated mentor to Ethiopia’s next generation of clinicians. He leads surgical training initiatives within the center and partners with United for Life Ethiopia to deliver community-focused health education, including sexual and reproductive health programs.',
+      achievements: [
+        'Leads surgical training and mentorship programs at Marcia Surgical Center',
+        'Active collaborator with United for Life Ethiopia',
+        'Designs and delivers sexual health education for community audiences',
+        'Guides early-career medical professionals through hands-on clinical training'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
+    {
+      id: 'dr-surafel-mulatu',
+      name: 'Dr. Surafel Mulatu',
+      title: 'General & Colorectal Surgeon',
+      specialties: ['Colorectal Surgery', 'Laparoscopic Surgery', 'General Surgery', 'Minimally Invasive Procedures'],
+      education: 'General Surgery Residency - Yekatit 12 Hospital Medical College; Colorectal Subspecialty Training',
+      experience: '8+ years',
+      location: 'Marcia Surgical Center, Addis Ababa',
+      image: drsurafel,
+      credentials: ['Fellow of the American College of Surgeons (FACS)', 'Assistant Professor of Surgery, Yekatit 12 HMC'],
+      bio: 'Dr. Surafel Mulatu is a general surgeon and colorectal subspecialist with extensive experience in advanced laparoscopic procedures. A Fellow of the American College of Surgeons, he serves as an Assistant Professor of Surgery at Yekatit 12 Hospital Medical College while delivering comprehensive colorectal care at Marcia Surgical Center.',
+      achievements: [
+        'More than eight years of experience in general and colorectal surgery',
+        'Advanced expertise in minimally invasive and laparoscopic techniques',
+        'Fellow of the American College of Surgeons (FACS)',
+        'Assistant Professor of Surgery at Yekatit 12 Hospital Medical College'
+      ],
+      languages: ['English', 'Amharic'],
+      consultationFee: 'Contact for pricing',
+      availability: 'Monday - Friday, 8:00 AM - 6:00 PM'
+    },
     {
       id: 'dr-birhanu-ayana',
-      name: 'Dr. Birhanu ayana',
+      name: 'Dr. Birhanu Ayana',
       title: 'Orthopedic Surgeon',
-      specialties: ['Pediatric Orthopedic Surgery', 'Trauma'],
+      specialties: ['Pediatric Orthopedic Surgery', 'Spine Surgery', 'Minimally Invasive Procedures', 'Trauma'],
       education: 'Christian Medical College',
       experience: '12+ years',
       location: 'Board Certified - India & Ethiopia',
@@ -267,7 +312,7 @@ const TeamProfile = () => {
                 {/* Bio */}
                 <Card>
                   <CardHeader>
-                    <CardTitle>About Dr. {teamMember.name.split(' ').pop()}</CardTitle>
+                    <CardTitle>About Dr. {teamMember.name.split(' ')[1]}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground leading-relaxed">{teamMember.bio}</p>
