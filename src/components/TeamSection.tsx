@@ -12,9 +12,31 @@ import drhiwot from '@/assets/team/dr_hiwot.png';
 
 import { title } from 'process';
 
+const highlightPrestigiousInstitutions = (education: string) => {
+  const prestigiousInstitutions = [
+    'Stanford University',
+    'UC San Francisco School of Medicine',
+    'University of Illinois Chicago',
+    'Cedars-Sinai Medical Center',
+    'University of Toronto',
+    'Harvard Medical School',
+    'Johns Hopkins',
+    'Mayo Clinic',
+    'Icahn School of Medicine at Mount Sinai',
+    'Ohio State Medical Center',
+    'Asan Medical Center',
+    'Hawassa University'
+  ];
+
+  return prestigiousInstitutions.filter(institution =>
+    education.toLowerCase().includes(institution.toLowerCase())
+  );
+};
+
 const TeamSection = () => {
   const teamMembers = [
     {
+      id: 'dr-tewodros-messele',
       name: 'Dr. Tewodros (Teddy) Messele',
       title: 'Plastic & Reconstructive Surgeon',
       specialties: ['Plastic & Reconstructive Surgery', 'Reconstructive Microsurgery', 'Hand Surgery', 'Wound Care', 'General Surgery', 'Vascular Surgery'],
@@ -25,6 +47,7 @@ const TeamSection = () => {
       credentials: ['American Board of Plastic Surgery', 'Cedars-Sinai Medical Center Alumni', 'ICON Clinic Founder', 'Marcia Surgical Center Founder']
     },
     {
+      id: 'dr-abeje-birhanu',
       name: 'Dr. Abeje Birhanu',
       title: 'Plastic & Reconstructive Surgeon',
       specialties: ['Plastic Surgery', 'Reconstructive Microsurgery', 'Hand Surgery', 'AV Fistula Surgery'],
@@ -35,6 +58,7 @@ const TeamSection = () => {
       credentials: ['Ethiopian Medical Association', 'Plastic & Reconstructive Surgery Society', 'Addis Ababa Kidney Failure Charity Organization']
     },
     {
+      id: 'dr-girma-makonnen',
       name: 'Dr. Girma Makonnen',
       title: 'Neurosurgeon',
       specialties: ['Neurosurgery', 'Brain Surgery', 'Spine Surgery', 'Neurointervention'],
@@ -45,6 +69,7 @@ const TeamSection = () => {
       credentials: ['American Board of Neurological Surgery', 'Ethiopian Medical Association', 'International Society of Neurosurgery']
     },
     {
+      id: 'dr-seyoum-antonios',
       name: 'Dr. Seyoum Antonios',
       title: 'General Surgeon & Medical Educator',
       specialties: ['General Surgery', 'Surgical Training', 'Community Health Education'],
@@ -55,6 +80,7 @@ const TeamSection = () => {
       credentials: ['Marcia Surgical Center', 'United for Life Ethiopia', 'Medical Education Programs']
     },
     {
+      id: 'dr-surafel-mulatu',
       name: 'Dr. Surafel Mulatu',
       title: 'General & Colorectal Surgeon',
       specialties: ['Colorectal Surgery', 'Laparoscopic Surgery', 'General Surgery', 'Minimally Invasive Procedures'],
@@ -65,6 +91,7 @@ const TeamSection = () => {
       credentials: ['Fellow of the American College of Surgeons (FACS)', 'Assistant Professor of Surgery, Yekatit 12 HMC']
     },
     {
+      id: 'dr-birhanu-ayana',
       name: 'Dr. Birhanu Ayana',
       title: 'Orthopedic Surgeon',
       specialties: ['Pediatric Orthopedic Surgery', 'Spine Surgery', 'Minimally Invasive Procedures', 'Trauma'],
@@ -75,6 +102,7 @@ const TeamSection = () => {
       credentials: ['Royal College of Surgeons', 'Ethiopian Orthopedic Surgeons Society']
     },
     {
+      id: 'dr-melesse-gardie',
       name: 'Dr. Melesse Gardie',
       title: 'Orthopedic Surgeon',
       specialties: ['Joint Replacement', 'Sports Medicine', 'Arthroscope', 'Arthroplasty'],
@@ -85,6 +113,7 @@ const TeamSection = () => {
       credentials: ['Canadian Orthopedic Association', 'Ethiopian Orthopedic Society', 'International Association of Orthopedic Surgeons']
     },
     {
+      id: 'dr-hiwot-zelalem',
       name: 'Dr. Hiwot Zelalem',
       title: 'Doctor of Physical Therapy',
       specialties: ['Physical Therapy', 'Sports Medicine', 'Post-Surgical Rehabilitation', 'Athletic Performance'],
@@ -152,9 +181,26 @@ const TeamSection = () => {
 
                 {/* Education & Experience */}
                 <div className="space-y-2">
-                  <div className="flex items-start space-x-2">
+                  <div className="flex items-start space-x-3">
                     <GraduationCap className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-xs text-muted-foreground">{member.education}</span>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-primary/80 font-semibold mb-1">
+                        Medical Education
+                      </p>
+                      <span className="text-xs text-muted-foreground block">{member.education}</span>
+                      {highlightPrestigiousInstitutions(member.education).length > 0 && (
+                        <div className="flex flex-wrap gap-2 mt-2">
+                          {highlightPrestigiousInstitutions(member.education).map((institution, idx) => (
+                            <span
+                              key={idx}
+                              className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary"
+                            >
+                              {institution}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                   <div className="flex items-start space-x-2">
                     <Award className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
@@ -172,8 +218,7 @@ const TeamSection = () => {
                   size="sm" 
                   className="w-full group/btn"
                   onClick={() => {
-                    const memberId = member.name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-                    window.location.href = `/team/${memberId}`;
+                    window.location.href = `/team/${member.id}`;
                   }}
                 >
                   View Full Profile
