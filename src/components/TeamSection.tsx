@@ -15,14 +15,14 @@ import { title } from 'process';
 const TeamSection = () => {
   const teamMembers = [
     {
-      name: 'Dr. Tewodros Messele',
+      name: 'Dr. Tewodros (Teddy) Messele',
       title: 'Plastic & Reconstructive Surgeon',
-      specialties: ['reconstructive microsurgery', 'vascular surgery', 'Hand Surgery'],
-      education: 'MD - Stanford University, UC San Francisco School of Medicine',
+      specialties: ['Plastic & Reconstructive Surgery', 'Reconstructive Microsurgery', 'Hand Surgery', 'Wound Care', 'General Surgery', 'Vascular Surgery'],
+      education: 'BA - Stanford University (1989), MD - UC San Francisco School of Medicine (1993)',
       experience: '30+ years',
-      location: 'Board Certified - Ethiopia',
+      location: 'Board Certified - USA & Ethiopia',
       image: drted,
-      credentials: ['American Board of Plastic Surgery', 'Ethiopian Medical Association', 'International Society of Aesthetic Plastic Surgery']
+      credentials: ['American Board of Plastic Surgery', 'Cedars-Sinai Medical Center Alumni', 'ICON Clinic Founder', 'Marcia Surgical Center Founder']
     },
     {
       name: 'Dr. Abeje Birhanu',
