@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Youtube, MessageCircle, Twitter } from 'lucide-react';
-import logoImage from '@/assets/logos/marcia-logo-updated-with-text.png';
+import logoImage from '@/assets/logos/Marcia-Logo-Full.jpg';
 
 const Footer = () => {
   const footerSections = [
