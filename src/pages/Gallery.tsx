@@ -25,6 +25,10 @@ import hair2Before from '@/assets/gallery/hair2-before.jpg';
 import hair2After from '@/assets/gallery/hair2-after.jpg';
 import hair3Before from '@/assets/gallery/hair3-before.jpg';
 import hair3After from '@/assets/gallery/hair3-after.jpg';
+import hair4Before from '@/assets/gallery/hair4-before.jpg';
+import hair4After from '@/assets/gallery/hair4-after.jpg';
+import hair5Before from '@/assets/gallery/hair5-before.jpg';
+import hair5After from '@/assets/gallery/hair5-after.jpg';
 import eyeBlephBefore from '@/assets/gallery/eye-bleph-before.jpg';
 import eyeBlephAfter from '@/assets/gallery/eye-bleph-after.jpg';
 import eyeBleph2Before from '@/assets/gallery/eye-bleph2-before.jpg';
@@ -41,7 +45,6 @@ import accident1Before from '@/assets/gallery/accident1-before.jpg';
 import accident1After from '@/assets/gallery/accident1-after.jpg';
 import accident2Before from '@/assets/gallery/accident2-before.jpg';
 import accident2After from '@/assets/gallery/accident2-after.jpg';
-
 const Gallery = () => {
   const galleryCategories = [
     {
@@ -181,6 +184,22 @@ const Gallery = () => {
       after: hair3After,
       description: "High-density hair transplant for dramatic improvement in hair coverage and thickness."
     },
+    {
+      id: "hair-5",
+      category: "hair",
+      title: "Love Your Hair Again",
+      before: hair4Before,
+      after: hair4After,
+      description: "one Year. 3,500 Grafts. Limitless Confidence."
+    },
+    {
+      id: "hair-5",
+      category: "hair",
+      title: "Trusted by the stars, perfected for you.",
+      before: hair5Before,
+      after: hair5After,
+      description: "The secret behind Our brand Ambassador Yigerem Degene's signature look."
+    },
     
     // Reconstructive Surgery
     {
@@ -235,11 +254,21 @@ const Gallery = () => {
   return (
     <div className="min-h-screen">
       <Navigation />
-      
       {/* Hero Section */}
-      <section className="py-24 bg-accent/5">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
+      <section className="py-24 overflow-hidden relative">
+        {/* Animated Background Layer */}
+        <div 
+          className="absolute inset-0 z-0"
+          style={{
+            background: 'linear-gradient(-45deg, #f0f7ff, #e6f0ff, #d1e4ff, #c2d9ff)',
+            backgroundSize: '400% 400%',
+            animation: 'gradient 15s ease infinite',
+          }}
+        />
+        
+        {/* Content Layer */}
+        <div className="container relative z-10 mx-auto text-center">
+          <div className="max-w-3xl mx-auto">
             <h1 className="text-5xl font-heading font-bold text-foreground mb-6">
               Before & After Gallery
             </h1>
@@ -248,18 +277,25 @@ const Gallery = () => {
             </p>
             <Button size="lg" onClick={() => {
               if (window.location.pathname === '/' || window.location.pathname === '') {
-                // We're on the home page, scroll to consultation section
                 document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
               } else {
-                // We're on a different page, navigate to home page with consultation hash
                 window.location.href = '/#consultation';
               }
             }}>
               Schedule Your Consultation
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </div>
         </div>
+
+        {/* This block adds the animation instructions to the page */}
+        <style dangerouslySetInnerHTML={{ __html: `
+          @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+        `}} />
       </section>
 
       {/* Gallery */}
