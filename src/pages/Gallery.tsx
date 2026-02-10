@@ -227,14 +227,6 @@ const Gallery = () => {
       description: "Complex trauma reconstruction restoring function and appearance after injury."
     },
     {
-      id: "reconstructive-4",
-      category: "reconstructive",
-      title: "Advanced Trauma Surgery",
-      before: accident2Before,
-      after: accident2After,
-      description: "Specialized reconstructive surgery for severe trauma with excellent functional outcomes."
-    },
-    {
       id: "reconstructive-5",
       category: "reconstructive",
       title: "Complex Reconstruction",
