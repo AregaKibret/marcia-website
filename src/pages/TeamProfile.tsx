@@ -60,7 +60,7 @@ const TeamProfile = () => {
       credentials: ['Ethiopian Medical Association', 'Plastic & Reconstructive Surgery Society', 'Addis Ababa Kidney Failure Charity Organization'],
       bio: 'Dr. Abeje Birhanu is a highly skilled plastic and reconstructive surgeon with extensive training from Ethiopia and South Korea. After graduating from Hawassa University in 2009, he completed residency in Plastic and Reconstructive Surgery at Addis Ababa University in 2016, and fellowship training in Reconstructive Microsurgery at Asan Medical Center in Seoul, South Korea in 2023. He brings exceptional expertise in reconstructive microsurgery, hand surgery, and AV fistula procedures.',
       achievements: [
-        'Graduated from Hawassa University with in 2009',
+        'Graduated from Hawassa University in 2009',
         'Completed residency in Plastic and Reconstructive Surgery at Addis Ababa University (2016)',
         'Completed fellowship in Reconstructive Microsurgery at Asan Medical Center, Seoul (2023)',
         'Served as Chief Resident at Addis Ababa University Plastic Surgery Department',
