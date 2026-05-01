@@ -65,7 +65,7 @@ const TeamProfile = () => {
         'Completed fellowship in Reconstructive Microsurgery at Asan Medical Center, Seoul (2023)',
         'Served as Chief Resident at Addis Ababa University Plastic Surgery Department',
         'Worked as team leader in surgical outpatient department at Hawassa University',
-        'Performed 3000+ AV fistula surgeries at Organizations'
+        'Performed 3000+ AV fistula surgeries at different Organizations'
       ],
       languages: ['English', 'Amharic'],
       consultationFee: 'Contact for pricing',
