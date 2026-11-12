@@ -62,7 +62,7 @@ const OurStory = () => {
     { number: '100,000+', label: 'Successful Procedures' },
     { number: '15+', label: 'Years of Excellence' },
     { number: '98%', label: 'Patient Satisfaction' },
-    { number: '50+', label: 'International Patients' }
+    { number: '10,000+', label: 'International Patients' }
   ];
 
   return (
