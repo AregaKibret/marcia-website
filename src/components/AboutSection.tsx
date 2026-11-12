@@ -29,7 +29,7 @@ const AboutSection = () => {
   ];
 
   const stats = [
-    { number: '500+', label: 'Successful Procedures' },
+    { number: '100,000+', label: 'Successful Procedures' },
     { number: '15+', label: 'Years of Excellence' },
     { number: '98%', label: 'Patient Satisfaction' },
     { number: '50+', label: 'International Patients' }

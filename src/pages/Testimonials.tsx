@@ -64,7 +64,7 @@ const Testimonials = () => {
 
   const stats = [
     { number: '98%', label: 'Patient Satisfaction Rate' },
-    { number: '500+', label: 'Successful Procedures' },
+    { number: '100,000+', label: 'Successful Procedures' },
     { number: '50+', label: 'Countries Represented' },
     { number: '4.9', label: 'Average Rating' }
   ];
