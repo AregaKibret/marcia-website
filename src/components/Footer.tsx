@@ -10,6 +10,7 @@ const Footer = () => {
         { name: 'Plastic Surgery', href: '/services' },
         { name: 'Neurosurgery', href: '/services' },
         { name: 'Orthopedic Surgery', href: '/services' },
+        { name: 'Physiotherapy', href: '/services#physiotherapy' },
         { name: 'Hair Transplantation', href: '/services' },
         { name: 'Facial Injectables', href: '/services' },
         { name: 'Emergency Services', href: '/services' }

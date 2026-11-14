@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ArrowRight, Brain, Bone, Heart, Scissors, Syringe, TestTube, AlertCircle } from 'lucide-react';
+import { ArrowRight, Brain, Bone, Heart, Scissors, Syringe, TestTube, AlertCircle, Activity } from 'lucide-react';
 
 const ServicesSection = () => {
   const services = [
@@ -35,6 +35,14 @@ const ServicesSection = () => {
       description: 'Comprehensive bone and joint care to restore mobility and eliminate pain.',
       procedures: ['Joint Replacement', 'Sports Medicine', 'Trauma Surgery', 'Arthroscopy'],
       color: 'from-primary-700 to-medical-navy'
+    },
+    {
+      id: 'physiotherapy',
+      icon: Activity,
+      title: 'Physiotherapy',
+      description: 'Personalized rehabilitation to relieve pain, restore movement and help you recover after injury or surgery.',
+      procedures: ['Post-Surgical Rehabilitation', 'Sports Injury Rehabilitation', 'Back & Neck Pain Treatment', 'Stroke & Neurological Rehabilitation', 'Joint Pain & Arthritis Care'],
+      color: 'from-primary to-medical-navy'
     },
     {
       icon: Syringe,

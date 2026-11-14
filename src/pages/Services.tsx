@@ -141,6 +141,40 @@ const Services = () => {
         "Long-term joint preservation"
       ],
       recovery: "Recovery protocols are tailored to each procedure and patient. Most joint replacement patients begin physical therapy within 24 hours and can return to normal activities within 6-12 weeks. Our integrated approach ensures optimal outcomes."
+    },
+    {
+      id: "physiotherapy",
+      title: "Physiotherapy",
+      description: "Personalized rehabilitation to relieve pain, restore movement and help you recover after injury or surgery.",
+      detailedDescription: "Our physiotherapy department helps patients move better, feel less pain and get back to the activities they value. Every program starts with a thorough assessment of your condition, movement and goals, followed by a personalized treatment plan. Because our physiotherapists work closely with our orthopedic and neurosurgery teams, patients recovering from surgery receive coordinated care from the operating room through to full recovery.",
+      procedures: [
+        "Post-Surgical Rehabilitation (Orthopedic & Spine)",
+        "Sports Injury Rehabilitation",
+        "Back & Neck Pain Treatment",
+        "Joint Pain & Arthritis Management",
+        "Stroke & Neurological Rehabilitation",
+        "Manual Therapy & Joint Mobilization",
+        "Therapeutic Exercise Programs",
+        "Electrotherapy (TENS) & Therapeutic Ultrasound",
+        "Posture & Gait Correction",
+        "Pediatric Physiotherapy"
+      ],
+      features: [
+        "Full assessment before treatment begins",
+        "Personalized treatment plans",
+        "Close coordination with our surgeons",
+        "One-to-one treatment sessions",
+        "Home exercise programs",
+        "Progress reviewed at every visit"
+      ],
+      benefits: [
+        "Less pain and stiffness",
+        "Restored strength, mobility and balance",
+        "A safer, faster return to work, sport and daily life",
+        "Lower risk of re-injury",
+        "Can help avoid or delay surgery for some conditions"
+      ],
+      recovery: "The length of a program depends on your condition and goals. Many patients attend two to three sessions a week for several weeks, and each session usually lasts 45 to 60 minutes. Your physiotherapist reviews your progress regularly, adjusts the plan as you improve and gives you exercises to continue at home."
     }
   ];
 
