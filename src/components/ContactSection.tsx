@@ -21,7 +21,6 @@ const ContactSection = () => {
     const phone = formData.get('phone') as string;
     const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
-    // Anti-bot checks
     if (isHoneypotTriggered(formData)) {
       toast({
         title: "Submission blocked",
@@ -54,9 +53,7 @@ const ContactSection = () => {
       setIsSubmitting(false);
       return;
     }
-    // accessKey already defined above
 
-    // Validate that at least one contact method is provided
     if (!email && !phone) {
       toast({
         title: "Contact Information Required",
@@ -67,7 +64,6 @@ const ContactSection = () => {
       return;
     }
 
-    // Validate access key is configured
     if (!accessKey) {
       toast({
         title: "Configuration Error",
@@ -78,7 +74,6 @@ const ContactSection = () => {
       return;
     }
 
-    // Add these to your formData before sending
     formData.append('from_name', 'Marcia Surgical Center Website');
     formData.append('subject', 'New Consultation Request'); 
     formData.append('replyto', email || phone); 
@@ -168,13 +163,19 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="section-padding">
-      <div className="container">
-        {/* Section Header */}
+    <section id="contact" className="section-padding relative overflow-hidden">
+      <div className="bg-blob w-96 h-96 bg-primary/10 top-[-10%] right-[-10%] animate-blob" style={{ animationDelay: '0s' }} />
+      <div className="bg-blob w-80 h-80 bg-medical-gold/10 bottom-[-10%] left-[-10%] animate-blob" style={{ animationDelay: '-5s' }} />
+
+      <div className="container relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl lg:text-5xl font-heading font-bold mb-6">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-primary/20 text-primary font-medium font-heading tracking-wider text-sm mb-6">
+            <MessageCircle className="w-4 h-4" />
+            <span>Get in Touch</span>
+          </div>
+          <h2 className="text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight">
             Ready to Begin Your{' '}
-            <span className="text-gradient">Transformation?</span>
+            <span className="gradient-text">Transformation?</span>
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
             Take the first step towards your goals. Our team is here to guide you 
@@ -182,31 +183,31 @@ const ContactSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-20">
           {/* Contact Form */}
-          <Card className="card-luxury p-8">
-            <h3 className="text-2xl font-heading font-semibold mb-6">
+          <Card className="glass-card p-8 border border-white/50 shadow-2xl">
+            <h3 className="text-2xl font-heading font-bold mb-6 text-foreground">
               Schedule Your Consultation
             </h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label className="block text-sm font-medium mb-2">Full Name</label>
-                <Input name="name" placeholder="Enter your full name" required />
+                <label className="block text-sm font-medium mb-2 text-foreground/80">Full Name</label>
+                <Input name="name" placeholder="Enter your full name" required className="glass-card border-white/40" />
               </div>
               
               <div>
-                <label className="block text-sm font-medium mb-2">Email</label>
-                <Input name="email" type="email" placeholder="your.email@example.com" />
+                <label className="block text-sm font-medium mb-2 text-foreground/80">Email</label>
+                <Input name="email" type="email" placeholder="your.email@example.com" className="glass-card border-white/40" />
               </div>
               
               <div>
-                <label className="block text-sm font-medium mb-2">Phone</label>
-                <Input name="phone" type="tel" placeholder="+251115579490" />
+                <label className="block text-sm font-medium mb-2 text-foreground/80">Phone</label>
+                <Input name="phone" type="tel" placeholder="+251115579490" className="glass-card border-white/40" />
               </div>
               
               <div>
-                <label className="block text-sm font-medium mb-2">Procedure of Interest</label>
-                <select name="procedure" className="w-full h-12 px-3 rounded-lg border border-input bg-background" required>
+                <label className="block text-sm font-medium mb-2 text-foreground/80">Procedure of Interest</label>
+                <select name="procedure" className="w-full h-12 px-4 rounded-xl border border-white/40 bg-white/20 text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all" required>
                   <option value="">Select a procedure</option>
                   <option value="plastic-reconstructive">Plastic & Reconstructive Surgery</option>
                   <option value="neurosurgery">Neurosurgery</option>
@@ -218,15 +219,16 @@ const ContactSection = () => {
               </div>
               
               <div>
-                <label className="block text-sm font-medium mb-2">Message</label>
+                <label className="block text-sm font-medium mb-2 text-foreground/80">Message</label>
                 <Textarea 
                   name="message"
                   placeholder="Tell us about your goals and any questions you have..."
                   rows={4}
+                  className="glass-card border-white/40"
                 />
               </div>
               
-              <Button type="submit" variant="medical" size="lg" className="w-full" disabled={isSubmitting}>
+              <Button type="submit" variant="hero" size="lg" className="w-full shadow-lg hover:shadow-xl" disabled={isSubmitting}>
                 {isSubmitting ? 'Sending...' : 'Send Consultation Request'}
               </Button>
             </form>
@@ -234,27 +236,25 @@ const ContactSection = () => {
 
           {/* Contact Info & Map */}
           <div className="space-y-8">
-            {/* Contact Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {contactInfo.map((item, index) => {
                 const IconComponent = item.icon;
                 return (
-                  <Card key={index} className="card-luxury p-6">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-4`}>
+                  <Card key={index} className="glass-card p-6 border border-white/50 hover:border-primary/50 transition-all duration-300">
+                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-4 shadow-lg shadow-primary/20`}>
                       <IconComponent className="w-6 h-6 text-white" />
                     </div>
-                    <h4 className="font-semibold mb-2">{item.title}</h4>
+                    <h4 className="font-semibold text-foreground mb-2">{item.title}</h4>
                     <p className="text-primary font-medium text-sm">{item.info}</p>
-                    <p className="text-muted-foreground text-xs">{item.detail}</p>
+                    <p className="text-xs text-white/60">{item.detail}</p>
                   </Card>
                 );
               })}
             </div>
 
-            {/* Google Maps */}
-            <Card className="card-luxury p-6">
-              <h4 className="font-semibold mb-4">Our Location</h4>
-              <div className="rounded-lg overflow-hidden relative min-h-[300px]">
+            <Card className="glass-card p-6 border border-white/50">
+              <h4 className="font-semibold mb-4 text-foreground">Our Location</h4>
+              <div className="rounded-2xl overflow-hidden relative min-h-[300px] shadow-lg">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.8364688865813!2d38.7623651!3d9.0046302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b8556f70be697%3A0xbe2c537d3c3460c9!2sMarcia%20Surgical%20Center!5e0!3m2!1sen!2set!4v1700000000000!5m2!1sen!2set" 
                   className="w-full h-[300px] border-0"
@@ -263,19 +263,17 @@ const ContactSection = () => {
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Marcia Surgical Center Location"
                   onError={(e) => {
-                    console.log('Map failed to load:', e);
                     e.currentTarget.style.display = 'none';
                     const fallback = e.currentTarget.parentElement?.querySelector('.map-fallback');
                     if (fallback) (fallback as HTMLElement).style.display = 'flex';
                   }}
                 ></iframe>
                 
-                {/* Fallback content if map fails to load */}
-                <div className="map-fallback absolute inset-0 bg-gray-100 rounded-lg flex items-center justify-center" style={{ display: 'none' }}>
+                <div className="map-fallback absolute inset-0 bg-white/10 rounded-2xl flex items-center justify-center" style={{ display: 'none' }}>
                   <div className="text-center">
                     <MapPin className="w-12 h-12 text-primary mx-auto mb-2" />
-                    <p className="text-muted-foreground">Interactive Map</p>
-                    <p className="text-sm text-muted-foreground">Bole, Behind Dembel City Center</p>
+                    <p className="text-white/80">Interactive Map</p>
+                    <p className="text-sm text-white/60">Bole, Behind Dembel City Center</p>
                   </div>
                 </div>
               </div>
@@ -298,13 +296,13 @@ const ContactSection = () => {
             };
             
             return (
-              <Card key={index} className="card-luxury p-6 text-center hover-lift group cursor-pointer">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
-                  <IconComponent className="w-8 h-8 text-primary" />
+              <Card key={index} className="glass-card p-6 text-center hover-lift border border-white/50 group cursor-pointer">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
+                  <IconComponent className="w-8 h-8 text-primary drop-shadow-md" />
                 </div>
-                <h4 className="font-heading font-semibold mb-2">{action.title}</h4>
-                <p className="text-muted-foreground text-sm mb-4">{action.description}</p>
-                <Button variant={action.variant} size="sm" className="w-full" onClick={handleAction}>
+                <h4 className="font-heading font-semibold mb-2 text-foreground">{action.title}</h4>
+                <p className="text-sm text-white/60 mb-4">{action.description}</p>
+                <Button variant={action.variant} size="sm" className="w-full shadow-sm hover:shadow-md" onClick={handleAction}>
                   {action.action}
                 </Button>
               </Card>

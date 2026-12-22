@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ExternalLink, Award, GraduationCap, MapPin } from 'lucide-react';
+import { ExternalLink, Award, GraduationCap, MapPin, Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
 import drted from '@/assets/team/dr_tewodros.jpeg';
 import drabeje from '@/assets/team/dr-abeje.jpg';
 import drseyoum from '@/assets/team/dr_seyoum_antonios.png';
@@ -10,7 +10,12 @@ import drbirhanu from '@/assets/team/birhanu.png';
 import drmelesse from '@/assets/team/melesse.jpg';
 import drhiwot from '@/assets/team/dr_hiwot.png';
 
-import { title } from 'process';
+const socialLinks = [
+  { icon: Facebook, color: 'bg-blue-600 hover:bg-blue-700' },
+  { icon: Instagram, color: 'bg-pink-600 hover:bg-pink-700' },
+  { icon: Twitter, color: 'bg-blue-500 hover:bg-blue-600' },
+  { icon: Linkedin, color: 'bg-blue-700 hover:bg-blue-800' }
+];
 
 const highlightPrestigiousInstitutions = (education: string) => {
   const prestigiousInstitutions = [
@@ -126,13 +131,19 @@ const TeamSection = () => {
   ];
 
   return (
-    <section id="team" className="section-padding bg-accent/5">
-      <div className="container">
-        {/* Section Header */}
+    <section id="team" className="section-padding bg-accent/50 relative overflow-hidden">
+      <div className="bg-blob w-96 h-96 bg-white/50 top-[-10%] left-[-10%] animate-blob" style={{ animationDelay: '0s' }} />
+      <div className="bg-blob w-80 h-80 bg-primary/10 bottom-[-10%] right-[-10%] animate-blob" style={{ animationDelay: '-5s' }} />
+
+      <div className="container relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl lg:text-5xl font-heading font-bold mb-6">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-primary/20 text-primary font-medium font-heading tracking-wider text-sm mb-6">
+            <Users className="w-4 h-4" />
+            <span>Meet Our Team</span>
+          </div>
+          <h2 className="text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight">
             Meet Our{' '}
-            <span className="text-gradient">Expert Team</span>
+            <span className="gradient-text">Expert Team</span>
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
             Our internationally trained surgeons bring world-class expertise and 
@@ -140,38 +151,54 @@ const TeamSection = () => {
           </p>
         </div>
 
-        {/* Team Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-16">
           {teamMembers.map((member, index) => (
-            <Card key={index} className="card-luxury overflow-hidden hover-lift group">
-              {/* Doctor Image */}
+            <Card key={index} className="glass-card overflow-hidden hover-lift border border-white/40 group">
               <div className="relative h-80 overflow-hidden">
                 <img
                   src={member.image}
                   alt={member.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <div className="flex gap-2 justify-center">
+                      {socialLinks.map((social, idx) => {
+                        const IconComponent = social.icon;
+                        return (
+                          <a
+                            key={idx}
+                            href="#"
+                            className={`w-8 h-8 rounded-full flex items-center justify-center text-white shadow-lg ${social.color} hover:scale-110 transition-all duration-200`}
+                          >
+                            <IconComponent className="w-4 h-4" />
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
                 <div className="absolute bottom-4 left-4 text-white">
-                  <h3 className="text-xl font-heading font-semibold mb-1">
+                  <h3 className="text-xl font-heading font-semibold mb-1 drop-shadow-md">
                     {member.name}
                   </h3>
-                  <p className="text-luxury font-medium">
+                  <p className="text-luxury font-medium text-sm drop-shadow-md">
                     {member.title}
                   </p>
                 </div>
               </div>
 
-              {/* Doctor Info */}
               <div className="p-6 space-y-4">
-                {/* Specialties */}
                 <div>
-                  <h4 className="font-semibold text-sm mb-2 text-primary">Specialties</h4>
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-primary/80 mb-2">
+                    Specialties
+                  </h4>
                   <div className="flex flex-wrap gap-2">
-                    {member.specialties.map((specialty, specIndex) => (
+                    {member.specialties.slice(0, 4).map((specialty, specIndex) => (
                       <span
                         key={specIndex}
-                        className="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium"
+                        className="bg-primary/10 text-primary px-3 py-1.5 rounded-full text-xs font-medium border border-primary/20"
                       >
                         {specialty}
                       </span>
@@ -179,21 +206,20 @@ const TeamSection = () => {
                   </div>
                 </div>
 
-                {/* Education & Experience */}
-                <div className="space-y-2">
-                  <div className="flex items-start space-x-3">
+                <div className="space-y-3 pt-4 border-t border-border/50">
+                  <div className="flex items-start gap-3">
                     <GraduationCap className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-primary/80 font-semibold mb-1">
                         Medical Education
                       </p>
-                      <span className="text-xs text-muted-foreground block">{member.education}</span>
+                      <span className="text-xs text-muted-foreground leading-tight">{member.education}</span>
                       {highlightPrestigiousInstitutions(member.education).length > 0 && (
-                        <div className="flex flex-wrap gap-2 mt-2">
+                        <div className="flex flex-wrap gap-1.5 mt-2">
                           {highlightPrestigiousInstitutions(member.education).map((institution, idx) => (
                             <span
                               key={idx}
-                              className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary"
+                              className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20"
                             >
                               {institution}
                             </span>
@@ -202,47 +228,44 @@ const TeamSection = () => {
                       )}
                     </div>
                   </div>
-                  <div className="flex items-start space-x-2">
-                    <Award className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-xs text-muted-foreground">{member.experience}</span>
-                  </div>
-                  <div className="flex items-start space-x-2">
-                    <MapPin className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-xs text-muted-foreground">{member.location}</span>
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                    <Award className="w-3 h-3 text-primary flex-shrink-0" />
+                    <span>{member.experience}</span>
+                    <MapPin className="w-3 h-3 text-primary ml-4 flex-shrink-0" />
+                    <span className="truncate max-w-[120px]">{member.location}</span>
                   </div>
                 </div>
 
-                {/* View Profile Button */}
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="w-full group/btn"
+                  className="w-full glass-card border-primary/30 hover:border-primary/50"
                   onClick={() => {
                     window.location.href = `/team/${member.id}`;
                   }}
                 >
                   View Full Profile
-                  <ExternalLink className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
+                  <ExternalLink className="w-3 h-3 ml-1.5" />
                 </Button>
               </div>
             </Card>
           ))}
         </div>
 
-        {/* Team CTA */}
-        <div className="bg-gradient-luxury rounded-3xl p-8 text-primary text-center">
-          <h3 className="text-2xl font-heading font-semibold mb-4">
+        <div className="bg-gradient-to-r from-primary via-primary-700 to-medical-navy rounded-3xl p-10 text-primary text-center relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-0.5 bg-white/20" />
+          <h3 className="text-3xl font-heading font-bold mb-4 relative z-10">
             Schedule a Consultation
           </h3>
-          <p className="text-lg mb-6 opacity-90 max-w-2xl mx-auto">
+          <p className="text-primary/90 mb-8 max-w-2xl mx-auto leading-relaxed relative z-10">
             Meet with our specialists to discuss your goals and learn about the best 
             treatment options for your unique needs.
           </p>
-          <div className="flex justify-center">
+          <div className="relative z-10">
             <Button 
               variant="luxury" 
               size="lg" 
-              className="bg-primary text-white hover:bg-primary/90"
+              className="bg-white text-primary hover:bg-white/90 shadow-lg hover:shadow-xl magnetic"
               onClick={() => {
                 if (window.location.pathname === '/' || window.location.pathname === '') {
                   document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });

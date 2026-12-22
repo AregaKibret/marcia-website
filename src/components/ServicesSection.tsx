@@ -61,18 +61,21 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section id="services" className="section-padding bg-primary-50">
-      <div className="container">
+    <section id="services" className="section-padding bg-primary-50/50 relative overflow-hidden">
+      {/* Decorative blobs */}
+      <div className="bg-blob w-96 h-96 bg-primary/10 top-[-10%] left-[-10%] animate-blob" style={{ animationDelay: '0s' }} />
+      <div className="bg-blob w-80 h-80 bg-medical-gold/10 bottom-[-10%] right-[-10%] animate-blob" style={{ animationDelay: '-5s' }} />
+
+      <div className="container relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-block mb-4">
-            <span className="px-4 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20">
-              Our Services
-            </span>
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/80 border border-primary/20 text-primary font-medium font-heading tracking-wider text-sm mb-6">
+            <Scissors className="w-4 h-4" />
+            <span>Our Services</span>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-heading font-bold mb-6">
+          <h2 className="text-5xl lg:text-6xl font-heading font-bold mb-6">
             Comprehensive{' '}
-            <span className="text-gradient">Surgical Services</span>
+            <span className="gradient-text">Surgical Services</span>
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
             From cosmetic enhancement to life-saving procedures, our expert team delivers 
@@ -81,24 +84,20 @@ const ServicesSection = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (
               <Card 
                 key={index} 
-                className="card-luxury p-8 hover-lift group cursor-pointer transition-all duration-300 hover:shadow-lg"
-                onClick={() => {
-                  if (service.id) {
-                    window.location.href = `/services#${service.id}`;
-                  } else {
-                    window.location.href = '/services';
-                  }
-                }}
+                className="glass-card p-8 group relative overflow-hidden hover-lift"
               >
+                {/* Decorative corner accent */}
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-transparent to-primary/5 rounded-full" />
+                
                 {/* Service Icon */}
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <IconComponent className="w-8 h-8 text-white" />
+                <div className={`w-18 h-18 rounded-3xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-7 group-hover:scale-110 transition-transform duration-500 relative shadow-lg shadow-primary/20`}>
+                  <IconComponent className="w-9 h-9 text-white drop-shadow-lg" />
                 </div>
 
                 {/* Service Title */}
@@ -107,15 +106,15 @@ const ServicesSection = () => {
                 </h3>
 
                 {/* Service Description */}
-                <p className="text-muted-foreground mb-6 leading-relaxed">
+                <p className="text-muted-foreground mb-8 leading-relaxed line-clamp-3">
                   {service.description}
                 </p>
 
                 {/* Procedures List */}
-                <ul className="space-y-2 mb-6">
+                <ul className="space-y-3 mb-8">
                   {service.procedures.slice(0, 3).map((procedure, procIndex) => (
-                    <li key={procIndex} className="text-sm text-foreground/80 flex items-center">
-                      <div className="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                    <li key={procIndex} className="flex items-center gap-3 text-sm text-foreground/80">
+                      <div className="w-2 h-2 rounded-full bg-primary shrink-0"></div>
                       {procedure}
                     </li>
                   ))}
@@ -127,9 +126,9 @@ const ServicesSection = () => {
                 </ul>
 
                 {/* Learn More Link */}
-                <div className="flex items-center text-primary font-medium group-hover:text-primary/80 transition-colors">
+                <div className="flex items-center gap-2 text-primary font-medium group-hover:text-primary/80 transition-colors">
                   <span>Learn More</span>
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </Card>
             );
@@ -138,28 +137,31 @@ const ServicesSection = () => {
 
         {/* CTA Section */}
         <div className="text-center">
-          <div className="bg-gradient-luxury p-8 rounded-2xl text-white">
-            <h3 className="text-2xl font-heading font-semibold mb-4 text-primary">
-              Not sure which service is right for you?
-            </h3>
-            <p className="text-lg mb-6 opacity-90 text-gray-500">
-              Schedule a consultation with our specialists to discuss your goals and options.
-            </p>
-            <Button 
-              variant="luxury" 
-              size="lg" 
-              className="bg-white text-primary hover:bg-white/90"
-              onClick={() => {
-                if (window.location.pathname === '/' || window.location.pathname === '') {
-                  document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                  window.location.href = '/#consultation';
-                }
-              }}
-            >
-              Schedule Consultation
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+          <div className="inline-block">
+            <div className="bg-gradient-to-r from-primary via-primary-700 to-medical-navy p-10 rounded-3xl text-white relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+              <h3 className="text-3xl font-heading font-bold mb-4 relative z-10">
+                Not sure which service is right for you?
+              </h3>
+              <p className="text-lg opacity-90 mb-8 max-w-2xl mx-auto leading-relaxed relative z-10">
+                Schedule a consultation with our specialists to discuss your goals and options.
+              </p>
+              <Button 
+                variant="luxury" 
+                size="lg" 
+                className="bg-white text-primary hover:bg-white/90 shadow-lg hover:shadow-xl magnetic"
+                onClick={() => {
+                  if (window.location.pathname === '/' || window.location.pathname === '') {
+                    document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    window.location.href = '/#consultation';
+                  }
+                }}
+              >
+                Schedule Consultation
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>
